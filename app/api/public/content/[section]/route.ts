@@ -11,7 +11,9 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ sec
     await connectDB();
     const doc = await SiteContent.findOne({ section }).lean();
     const data = doc ? (doc as { data: unknown }).data : (defaults[section] ?? null);
-    return NextResponse.json({ section, data });
+    return NextResponse.json({ section, data }, {
+      headers: { 'Cache-Control': 's-maxage=300, stale-while-revalidate=600' },
+    });
   } catch {
     return NextResponse.json({ section, data: defaults[section] ?? null });
   }

@@ -21,6 +21,8 @@ const PROCESS = [
 
 const accent = '#2B80F0';
 
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
   return getAllIndustryTopicSlugs();
 }

@@ -42,7 +42,7 @@ const defaultSteps = [
 // single request — CMS edits still show up within ~60s, but most visitors
 // get an instantly-served cached page instead of waiting on a live DB round
 // trip for every navigation (this was the direct cause of "Home feels slow").
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = (await getSection<HeroCMS>('hero')) ?? defaultHero;

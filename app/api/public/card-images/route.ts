@@ -25,5 +25,7 @@ export async function GET() {
   } catch {
     // folder may not exist — return empty map
   }
-  return NextResponse.json({ map });
+  return NextResponse.json({ map }, {
+    headers: { 'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400' },
+  });
 }

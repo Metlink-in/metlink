@@ -13,6 +13,8 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 
 const accent = '#2B80F0';
 
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
   return industries.map((i) => ({ industry: i.slug }));
 }
