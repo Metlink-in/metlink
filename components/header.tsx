@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Sparkles, TrendingUp, Zap, Shield, Bot } from 'lucide-react';
 import { serviceCategories } from '@/lib/services-data';
 import { industries } from '@/lib/industries-data';
 import { TileIcon } from '@/components/tile-icon';
@@ -435,14 +435,14 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
             </p>
             <ul className="space-y-3">
               {[
-                { icon: '📈', text: 'Average 70% revenue growth' },
-                { icon: '⚡', text: 'First deliverables in 7 days' },
-                { icon: '🔒', text: 'NDA signed before we begin' },
-                { icon: '🤖', text: 'AI-powered execution' },
+                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Average 70% revenue growth' },
+                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'First deliverables in 7 days' },
+                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'NDA signed before we begin' },
+                { icon: <Bot className="w-3.5 h-3.5" />,        text: 'AI-powered execution' },
               ].map(({ icon, text }) => (
                 <li key={text} className="flex items-center gap-3 text-sm" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                  <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm"
-                    style={{ background: 'rgba(43,128,240,0.15)', border: '1px solid rgba(43,128,240,0.2)' }}>
+                  <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ background: 'rgba(43,128,240,0.15)', border: '1px solid rgba(43,128,240,0.2)', color: '#2B80F0' }}>
                     {icon}
                   </span>
                   {text}
