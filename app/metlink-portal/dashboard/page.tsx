@@ -16,7 +16,6 @@ const SECTIONS = [
   { label: 'Contact',      href: '/metlink-portal/dashboard/contact',      desc: 'Email, phone, location info' },
   { label: 'Social Links', href: '/metlink-portal/dashboard/social',       desc: 'Twitter, LinkedIn, GitHub, Instagram' },
   { label: 'Footer',       href: '/metlink-portal/dashboard/footer',       desc: 'Footer tagline and copyright' },
-  { label: 'Portfolio',    href: '/metlink-portal/dashboard/portfolio',    desc: 'Add / edit / delete projects' },
   { label: 'Blog',         href: '/metlink-portal/dashboard/blog',         desc: 'Add / edit / delete blog posts' },
 ];
 

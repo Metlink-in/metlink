@@ -20,7 +20,6 @@ const NAV = [
   { label: 'Contact',      href: '/metlink-portal/dashboard/contact' },
   { label: 'Social Links', href: '/metlink-portal/dashboard/social' },
   { label: 'Footer',       href: '/metlink-portal/dashboard/footer' },
-  { label: 'Portfolio',    href: '/metlink-portal/dashboard/portfolio' },
   { label: 'Blog',         href: '/metlink-portal/dashboard/blog' },
   { label: 'SMTP / Email', href: '/metlink-portal/dashboard/smtp' },
 ];
