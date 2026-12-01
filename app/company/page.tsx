@@ -6,7 +6,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 
 // See app/page.tsx for why this is ISR instead of force-dynamic.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
