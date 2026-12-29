@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, CheckCircle, Star, CalendarDays, FileText, Rocket, Wrench } from 'lucide-react';
 import { HeroVideo } from '@/components/hero-video';
 import { RevealHeading } from '@/components/reveal-heading';
@@ -9,6 +8,7 @@ import { JsonLd } from '@/components/json-ld';
 import { ToolsStrip } from '@/components/home/tools-strip';
 import { TechStack } from '@/components/home/tech-stack';
 import { WhyUs } from '@/components/home/why-us';
+import { ClientLogos, type ClientLogo } from '@/components/home/client-logos';
 import { faqSchema } from '@/lib/schema';
 
 const BG = '#07111F';
@@ -20,7 +20,6 @@ const soft = { color: 'rgba(255,255,255,0.65)' };
 const headingColor = { color: 'rgba(255,255,255,0.92)' };
 
 export interface HeroCMS { badge: string; headline1: string; headline2: string; headline3: string; subheadline: string; cta1Text: string; cta1Href: string; cta2Text: string; cta2Href: string }
-export interface ClientLogo { name: string; industry: string; color: string; logo?: string }
 export interface Testimonial { quote: string; name: string; title: string; metric: string; metricLabel: string; stars?: number }
 
 interface Props {
@@ -76,21 +75,6 @@ function Band({ alt, children, id }: { alt?: boolean; children: React.ReactNode;
       <SectionBackdrop behind />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
-  );
-}
-
-function ClientCard({ c, hidden }: { c: ClientLogo; hidden?: boolean }) {
-  return (
-    <div className="flex flex-col items-center justify-center shrink-0 gap-3" aria-hidden={hidden || undefined}>
-      {c.logo ? (
-        <div className="flex items-center justify-center" style={{ height: 72, width: 180 }}>
-          <Image src={c.logo} alt={c.name ? `${c.name} logo` : 'Client logo'} width={180} height={72} sizes="180px" loading="lazy"
-            className="w-full h-full object-contain opacity-90 transition hover:opacity-100 hover:scale-105" />
-        </div>
-      ) : (
-        c.name && <p className="font-black text-lg tracking-wide whitespace-nowrap" style={{ color: 'rgba(255,255,255,0.6)' }}>{c.name}</p>
-      )}
-    </div>
   );
 }
 
@@ -234,19 +218,7 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
         </ol>
       </Band>
 
-      {/* Client logos */}
-      <section className="relative isolate overflow-hidden py-16 sm:py-20" style={{ background: BG, borderTop: BDR }}>
-        <SectionBackdrop behind />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="label-overline text-center mb-10">Brands we have worked with</p>
-          <div className="marquee-track relative"
-            style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)' }}>
-            <div className="animate-scroll-fwd gap-6 sm:gap-8" style={{ width: 'max-content' }}>
-              {[...clients, ...clients].map((c, i) => <ClientCard key={i} c={c} hidden={i >= clients.length} />)}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClientLogos clients={clients} />
 
       {testimonials.length > 0 && (
         <Band alt>

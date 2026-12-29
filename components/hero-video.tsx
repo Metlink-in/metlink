@@ -45,7 +45,7 @@ export function HeroVideo() {
 
   return (
     <div className="absolute inset-0" style={{ overflow: 'clip', background: '#050B14' }}>
-      <Image src="/hero/poster.webp" alt="" fill priority sizes="100vw" quality={60} style={{ objectFit: 'cover' }} />
+      <Image src="/hero/poster.webp" alt="" fill priority fetchPriority="high" sizes="100vw" quality={60} style={{ objectFit: 'cover' }} />
       {showVideo && VIDEOS.map((src, i) => (
         <video
           key={src}
