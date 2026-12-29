@@ -13,9 +13,8 @@ const crumbs = [
 
 export const metadata: Metadata = buildMetadata({
   path: '/privacy',
-  title: "Privacy Policy — How MetLink Protects Your Data",
-  description:
-    'MetLink is an AI automation, software development, and creative design agency. We protect your personal and business information under the DPDP Act, 2023 and the IT Act, 2000.',
+  title: 'Privacy Policy',
+  description: 'How MetLink collects, uses, stores and protects personal and business information under the DPDP Act, 2023 and the IT Act, 2000.',
 });
 
 export default function PrivacyPage() {

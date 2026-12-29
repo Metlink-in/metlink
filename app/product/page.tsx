@@ -11,12 +11,15 @@ const crumbs = [
   { name: 'Product', path: '/product' },
 ];
 
-export const metadata: Metadata = buildMetadata({
-  path: '/product',
-  title: ['MetLink Product', 'Coming Soon'],
-  description:
-    'Something powerful is on the way. MetLink is building a next-generation product for ambitious businesses.',
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    path: '/product',
+    title: 'Product: Coming Soon',
+    description: 'MetLink is working on a new product for growing businesses. Details will be shared here when it is ready.',
+  }),
+  // A placeholder page: keep it out of search results until the product exists.
+  robots: { index: false, follow: true },
+};
 
 export default function ProductPage() {
   return (

@@ -58,7 +58,7 @@ function VideoLoop({ videos }: { videos: string[] }) {
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onEnded={() => setIdx(i => (i + 1) % videos.length)}
           className="block rounded-[26px] object-contain bg-[#050B14]"
           style={{ maxHeight: '74vh', width: 'auto', maxWidth: '100%' }}

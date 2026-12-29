@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { HeroVideo } from '@/components/hero-video';
+import { RevealHeading } from '@/components/reveal-heading';
 import { ArrowRight, Star, Megaphone, Palette, Bot, Code, ChevronLeft, ChevronRight, Target, Users, DollarSign, Repeat, CalendarDays, Video, FileText, Rocket } from 'lucide-react';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
 import { SectionBackdrop } from '@/components/section-backdrop';
@@ -40,63 +43,6 @@ function BrandIcon({ name }: { name: string }) {
   }
 }
 
-
-/* ─── Typewriter heading ─────────────────────────────────────── */
-
-type Seg = { text: string; accent?: boolean; style?: React.CSSProperties };
-
-function TypewriterH2({ segments, className, style, speed = 55 }: {
-  segments: Seg[];
-  className?: string;
-  style?: React.CSSProperties;
-  speed?: number;
-}) {
-  const ref  = useRef<HTMLHeadingElement>(null);
-  const [count, setCount]   = useState(0);
-  const [active, setActive] = useState(false);
-  const full = segments.reduce((a, s) => a + s.text, '');
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setCount(0); setActive(true); }
-      else                  { setActive(false); setCount(0); }
-    }, { threshold: 0.35 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!active || count >= full.length) return;
-    const t = setTimeout(() => setCount(c => c + 1), speed);
-    return () => clearTimeout(t);
-  }, [active, count, full.length, speed]);
-
-  let rem = count;
-  const nodes = segments.map((seg, i) => {
-    if (rem <= 0) return null;
-    const shown = seg.text.slice(0, rem);
-    rem = Math.max(0, rem - seg.text.length);
-    if (!shown) return null;
-    const s = seg.accent ? { color: '#2B80F0', ...seg.style } : seg.style;
-    const parts = shown.split('\n');
-    return (
-      <span key={i} style={s}>
-        {parts.map((p, j) => j === 0 ? p : [<br key={j} />, p])}
-      </span>
-    );
-  });
-
-  return (
-    <h2 ref={ref} className={className} style={style}>
-      {nodes}
-      {active && count < full.length && (
-        <span style={{ color: '#2B80F0', animation: 'blink 0.8s step-end infinite', marginLeft: 1 }}>|</span>
-      )}
-    </h2>
-  );
-}
 
 /* ─── Data ──────────────────────────────────────────────────── */
 
@@ -216,14 +162,16 @@ function ClientCard({ c }: { c: { name: string; industry: string; color: string;
             if (img) { img.style.opacity = '0.92'; img.style.transform = 'scale(1)'; img.style.filter = 'brightness(1.15) contrast(1.05)'; }
           }}
         >
-          <img
+          <Image
             src={c.logo}
-            alt={c.name}
+            alt={c.name ? `${c.name} logo` : 'Client logo'}
+            width={180}
+            height={72}
+            sizes="180px"
             loading="lazy"
             style={{
               height: '100%',
-              width: 'auto',
-              maxWidth: '100%',
+              width: '100%',
               objectFit: 'contain',
               opacity: 0.92,
               filter: 'brightness(1.15) contrast(1.05)',
@@ -232,7 +180,7 @@ function ClientCard({ c }: { c: { name: string; industry: string; color: string;
           />
         </div>
       )}
-      {/* Show the name only when no logo is uploaded — a logo renders on its own, like AVI-OIL. */}
+      {/* Show the name only when no logo is uploaded — a logo renders on its own. */}
       {!c.logo && c.name && (
         <p
           className="font-black text-lg tracking-wide whitespace-nowrap"
@@ -377,7 +325,7 @@ function FAQSection() {
       <SectionBackdrop />
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn className="text-center mb-12">
-          <TypewriterH2
+          <RevealHeading
             style={{ color: 'rgba(255,255,255,0.92)' }}
             segments={[{ text: 'Frequently ' }, { text: 'Asked Questions', accent: true }]}
           />
@@ -407,9 +355,7 @@ function FAQSection() {
   );
 }
 
-/* ─── Hero background videos + copy ─────────────────────────── */
-
-const heroVideos = ['/hero/hero.mp4', '/hero/1.mp4'];
+/* ─── Hero copy ─────────────────────────────────────────────── */
 
 const heroCopy = {
   h1:  'AI Systems That',
@@ -426,41 +372,6 @@ const getStartedSteps = [
   { Icon: Rocket,       title: '4. Project Kickoff',    desc: 'Once the project is signed, we bring together a team from a range of disciplines to kick start your project.' },
 ];
 
-function HeroVideoBg({ active }: { active: number }) {
-  const refs = useRef<(HTMLVideoElement | null)[]>([]);
-
-  useEffect(() => {
-    refs.current.forEach((vid, i) => {
-      if (!vid) return;
-      if (i === active) {
-        try { vid.currentTime = 0; } catch { /* ignore */ }
-        vid.play().catch(() => { /* autoplay can be blocked; ignore */ });
-      } else {
-        vid.pause();
-      }
-    });
-  }, [active]);
-
-  return (
-    <div className="absolute inset-0" style={{ overflow: 'clip', background: 'radial-gradient(ellipse at 50% 30%, #0E2A4A 0%, #071018 55%, #050B14 100%)' }}>
-      {heroVideos.map((src, i) => (
-        <video
-          key={src}
-          ref={el => { refs.current[i] = el; }}
-          src={src}
-          autoPlay={i === 0}
-          muted
-          loop
-          playsInline
-          preload={i === 0 ? 'auto' : 'none'}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ease-in-out"
-          style={{ opacity: i === active ? 1 : 0, background: '#050B14', willChange: 'opacity', transform: 'translateZ(0)' }}
-        />
-      ))}
-    </div>
-  );
-}
-
 /* ─── Component ─────────────────────────────────────────────── */
 
 export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWhyUs, testimonialsVisible = true }: Props) {
@@ -469,13 +380,6 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
   const [stackVisible, setStackVisible]         = useState(true);
   const [stackPaused, setStackPaused]           = useState(false);
   const [integrationsPaused, setIntegrationsPaused] = useState(false);
-  const [heroSlide, setHeroSlide]               = useState(0);
-
-  // Auto-advance hero background videos one by one.
-  useEffect(() => {
-    const t = setInterval(() => setHeroSlide(p => (p + 1) % heroVideos.length), 8500);
-    return () => clearInterval(t);
-  }, []);
 
   const hero          = cmsHero;
   const clientsList   = cmsClients;
@@ -510,8 +414,8 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
 
         {/* ── Background ── */}
         <div className="absolute inset-0 pointer-events-none z-0" style={{ overflow: 'clip', transform: 'translateZ(0)' }}>
-          {/* Cycling video background */}
-          <HeroVideoBg active={heroSlide} />
+          {/* Still image, then video on wide screens */}
+          <HeroVideo />
           {/* Dark scrim for text legibility */}
           <div className="absolute inset-0"
             style={{ background: 'linear-gradient(180deg, rgba(5,11,20,0.74) 0%, rgba(5,11,20,0.55) 38%, rgba(5,11,20,0.8) 76%, #050B14 100%)' }} />
@@ -611,7 +515,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
           <FadeIn className="flex flex-wrap items-end justify-between gap-4 mb-14">
             <div>
               <p className="label-overline mb-4">Services</p>
-              <TypewriterH2
+              <RevealHeading
                 style={{ color: 'rgba(255,255,255,0.92)' }}
                 segments={[{ text: 'What we ' }, { text: 'build', accent: true }, { text: ' for you' }]}
               />
@@ -797,7 +701,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-16">
             <p className="label-overline mb-5">Success Stories</p>
-            <TypewriterH2
+            <RevealHeading
               style={{ color: 'rgba(255,255,255,0.92)' }}
               segments={[{ text: 'What our clients ' }, { text: 'say', accent: true }]}
             />
@@ -843,7 +747,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-16">
             <p className="label-overline mb-5">How It Works</p>
-            <TypewriterH2
+            <RevealHeading
               style={{ color: 'rgba(255,255,255,0.92)' }}
               segments={[{ text: 'Get Started ' }, { text: 'Today', accent: true }]}
             />
@@ -882,7 +786,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
               <span style={{ color: AC, fontSize: 14 }}>✦</span>
               <p className="label-overline" style={{ color: AC, letterSpacing: '0.28em' }}>Our Tech Stack</p>
             </div>
-            <TypewriterH2
+            <RevealHeading
               style={{ color: 'rgba(255,255,255,0.92)' }}
               segments={[{ text: 'Tech Capabilities Powering\nDigital Transformation' }]}
             />
@@ -1008,7 +912,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
           {/* Header, centred */}
           <FadeIn className="text-center mb-16">
             <p className="label-overline mb-5">Why MetLink</p>
-            <TypewriterH2
+            <RevealHeading
               style={{ color: 'rgba(255,255,255,0.92)' }}
               segments={[{ text: 'What sets us ' }, { text: 'apart', accent: true }]}
             />

@@ -13,9 +13,8 @@ const crumbs = [
 
 export const metadata: Metadata = buildMetadata({
   path: '/terms',
-  title: 'Terms of Service — Using MetLink & Our AI Systems',
-  description:
-    'By accessing metlinkai.com or engaging Metlink’s AI systems and services, you agree to be bound by these Terms of Service. Read the full terms before you engage us.',
+  title: 'Terms of Service',
+  description: 'The terms that apply when you use the MetLink website and services, including payments, ownership, liability and cancellation.',
 });
 
 export default function TermsPage() {

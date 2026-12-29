@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLead } from '@/lib/track';
 import Link from 'next/link';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { useState, useEffect } from 'react';
@@ -69,6 +70,7 @@ export default function ContactPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
       setSubmitted(true);
+      trackLead('form_submit', { source: 'contact' });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {

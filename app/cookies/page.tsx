@@ -13,9 +13,8 @@ const crumbs = [
 
 export const metadata: Metadata = buildMetadata({
   path: '/cookies',
-  title: 'Cookie Policy — How MetLink Uses Cookies & Tracking',
-  description:
-    'When you visit our website, MetLink uses cookies and similar tracking technologies to analyse how you use our site, the device you use, and your browsing behaviour.',
+  title: 'Cookie Policy',
+  description: 'How the MetLink website uses cookies and similar technologies, what they are for and how you can control them.',
 });
 
 export default function CookiesPage() {

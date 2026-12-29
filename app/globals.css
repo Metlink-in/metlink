@@ -147,7 +147,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ── Keyframes ── */
 @keyframes fadeInScale  { 0% { opacity:0; transform:scale(0.97); } 100% { opacity:1; transform:scale(1); } }
-@keyframes slideInUp    { 0% { opacity:0; transform:translateY(10px); } 100% { opacity:1; transform:translateY(0); } }
+@keyframes slideInUp    { 0% { opacity:0; transform:translateY(10px); } 100% { opacity:1; transform:none; } }
 @keyframes slideInDown  { 0% { opacity:0; transform:translateY(-8px); } 100% { opacity:1; transform:translateY(0); } }
 @keyframes float        { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
 @keyframes shimmer      { 0% { background-position:-200% center; } 100% { background-position:200% center; } }
@@ -365,4 +365,13 @@ p, li, span, a, button, input, textarea, select {
 .section-backdrop-photo {
   background-image: url(/bg/site-bg.jpg);
   background-image: image-set(url(/bg/site-bg.webp) type("image/webp"), url(/bg/site-bg.jpg) type("image/jpeg"));
+}
+
+/* ── Heading reveal (text is in the HTML; only its appearance animates) ── */
+.reveal-pending { opacity: 0; }
+.reveal-run { animation: revealText 0.9s steps(24, end) both; }
+@keyframes revealText { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending { opacity: 1; }
+  .reveal-run { animation: none; }
 }

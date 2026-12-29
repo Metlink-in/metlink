@@ -43,11 +43,10 @@ export function FaqAccordion({ items, accent = '#2B80F0' }: { items: FaqItem[]; 
               </svg>
             </span>
           </div>
-          {isOpen(i) && (
-            <div className="px-6 pb-5" style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.9rem', lineHeight: 1.7 }}>
-              <span style={{ color: accent, fontWeight: 700, marginRight: 8 }}>→</span>{faq.a}
-            </div>
-          )}
+          {/* Always in the HTML (it must match the FAQ structured data); hidden until opened. */}
+          <div hidden={!isOpen(i)} className="px-6 pb-5" style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.9rem', lineHeight: 1.7 }}>
+            <span aria-hidden style={{ color: accent, fontWeight: 700, marginRight: 8 }}>→</span>{faq.a}
+          </div>
         </div>
       ))}
     </div>

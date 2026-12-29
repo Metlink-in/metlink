@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLead } from '@/lib/track';
 import { useState, useEffect } from 'react';
 import { X, CheckCircle, TrendingUp, Shield, Clock, Zap, ChevronDown } from 'lucide-react';
 import { useBudgetOptions } from '@/lib/use-budget-options';
@@ -13,13 +14,31 @@ export function PopupForm() {
   const [error, setError]         = useState('');
   const [errors, setErrors]       = useState<Record<string, string>>({});
 
+  // Show once per visitor: after half the page is scrolled, or when the mouse
+  // leaves through the top of the window. Never on the contact page.
   useEffect(() => {
-    if (sessionStorage.getItem('ml_popup')) return;
-    const t = setTimeout(() => setOpen(true), 10000);
-    return () => clearTimeout(t);
+    if (localStorage.getItem('ml_popup') || window.location.pathname === '/contact') return;
+    const show = () => {
+      if (localStorage.getItem('ml_popup')) return;
+      localStorage.setItem('ml_popup', '1');
+      setOpen(true);
+      stop();
+    };
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= 0.5) show();
+    };
+    const onExit = (e: MouseEvent) => { if (!e.relatedTarget && e.clientY <= 0) show(); };
+    const stop = () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseout', onExit);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseout', onExit);
+    return stop;
   }, []);
 
-  const close = () => { sessionStorage.setItem('ml_popup', '1'); setOpen(false); };
+  const close = () => setOpen(false);
 
   const validate = () => {
     const er: Record<string, string> = {};
@@ -54,6 +73,7 @@ export function PopupForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
       setSubmitted(true);
+      trackLead('form_submit', { source: 'popup' });
       setTimeout(close, 3000);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -69,15 +89,15 @@ export function PopupForm() {
   const inputBorder = 'rgba(255,255,255,0.10)';
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4" role="dialog" aria-modal="true">
-      {/* Backdrop */}
-      <div className="absolute inset-0 animate-fadeInScale"
+    <div className="fixed inset-x-0 bottom-0 z-[200] flex items-end justify-center px-3 pb-3 sm:inset-0 sm:items-center sm:px-4 sm:pb-0" role="dialog" aria-label="Get a free proposal">
+      {/* Backdrop — desktop only; on phones the page stays visible behind the sheet */}
+      <div className="hidden sm:block absolute inset-0 animate-fadeInScale"
         style={{ background: 'rgba(5,11,20,0.65)', backdropFilter: 'blur(6px)' }}
         onClick={close} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl animate-slideInUp flex flex-col md:flex-row"
-        style={{ maxHeight: '92vh', background: '#0B1628', border: '1px solid rgba(255,255,255,0.10)', boxShadow: '0 32px 80px rgba(0,0,0,0.5)' }}>
+      <div className="relative w-full max-w-3xl max-h-[70vh] sm:max-h-[92vh] rounded-2xl overflow-hidden shadow-2xl animate-slideInUp flex flex-col md:flex-row"
+        style={{ background: '#0B1628', border: '1px solid rgba(255,255,255,0.10)', boxShadow: '0 32px 80px rgba(0,0,0,0.5)' }}>
 
         {/* ── LEFT PANEL ── */}
         <div className="relative md:w-[42%] flex-shrink-0 p-8 hidden md:flex flex-col justify-between overflow-hidden"
@@ -143,7 +163,7 @@ export function PopupForm() {
             <X className="w-4 h-4" />
           </button>
 
-          <div className="p-8 flex-1 flex flex-col justify-center">
+          <div className="p-5 sm:p-8 flex-1 flex flex-col justify-center">
             {submitted ? (
               <div className="text-center py-10 animate-fadeInScale">
                 <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5"

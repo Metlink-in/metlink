@@ -3,6 +3,7 @@
 // code is not affected. The admin panel reads and writes the new key.
 const VERSIONED: Record<string, string> = {
   hero: 'hero_v2',
+  clients: 'clients_v2',
   stats: 'stats_v2',
   whyus: 'whyus_v2',
   process: 'process_v2',

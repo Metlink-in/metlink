@@ -19,11 +19,8 @@ const crumbs = [
 export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/industries',
-    title: ['Industries We Serve', 'AI & Software Solutions'],
-    description: [
-      "We bring AI, automation, and software expertise to the industries that move the world, tailored to each domain's realities.",
-      `Serving ${industries.map((i) => i.name).join(', ')}.`,
-    ],
+    title: 'Industries We Serve',
+    description: 'Software and AI solutions for finance, insurance, manufacturing, logistics, hospitality, retail, healthcare and more, from MetLink in Indore.',
   });
 }
 

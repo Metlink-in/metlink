@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle, TrendingUp } from 'lucide-react';
-import { getAllIndustryTopicSlugs, getTopicBySlug, getIndustryBySlug } from '@/lib/industries-data';
+import { getAllIndustryTopicSlugs, getTopicBySlug, getIndustryBySlug, industries } from '@/lib/industries-data';
 import { TileIcon } from '@/components/tile-icon';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
 import { FaqAccordion } from '@/components/faq-accordion';
@@ -11,6 +11,10 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+
+// Some solutions exist in more than one industry; their titles name the industry.
+const allNames = industries.flatMap((i) => i.topics.map((t) => t.name));
+const isSharedName = (name: string) => allNames.indexOf(name) !== allNames.lastIndexOf(name);
 
 const PROCESS = [
   { step: '01', title: 'Discovery & Strategy', desc: 'We learn your goals and constraints, then define clear success metrics before any build begins.' },
@@ -35,12 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
 
   return buildMetadata({
     path: `/industries/${industry}/${topic}`,
-    title: [tpData.name, indData.name, tpData.tagline],
-    description: [
-      tpData.tagline,
-      `Part of MetLink's ${indData.name} industry solutions: ${tpData.features.slice(0, 2).join(', ').toLowerCase()}.`,
-      tpData.description,
-    ],
+    title: isSharedName(tpData.name) ? `${tpData.name}: ${indData.name}` : tpData.name,
+    description: [tpData.description, `${tpData.name} for ${indData.name} businesses, from MetLink.`],
   });
 }
 

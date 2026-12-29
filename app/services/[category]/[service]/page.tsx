@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
   return buildMetadata({
     path: `/services/${category}/${service}`,
-    title: [svcData.name, `${catData.name} Services`, svcData.tagline],
-    description: [svcData.tagline, `Part of MetLink's ${catData.name} services.`, svcData.description],
+    title: svcData.name,
+    description: [svcData.description, `${svcData.name} from MetLink, a company in Indore.`, svcData.tagline],
   });
 }
 

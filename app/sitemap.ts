@@ -26,7 +26,6 @@ async function routeEntries(): Promise<Entry[]> {
     { path: '/blog', file: 'app/blog/page.tsx', priority: 0.8 },
     { path: '/company', file: 'app/company/page.tsx', priority: 0.6 },
     { path: '/contact', file: 'app/contact/page.tsx', priority: 0.7 },
-    { path: '/product', file: 'app/product/page.tsx', priority: 0.6 },
     { path: '/privacy', file: 'app/privacy/page.tsx', priority: 0.2 },
     { path: '/terms', file: 'app/terms/page.tsx', priority: 0.2 },
     { path: '/cookies', file: 'app/cookies/page.tsx', priority: 0.2 },

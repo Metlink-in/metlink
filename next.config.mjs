@@ -3,6 +3,22 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      // One host only: metlinkai.com -> www.metlinkai.com, keeping the path.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'metlinkai.com' }],
+        destination: 'https://www.metlinkai.com/:path*',
+        permanent: true,
+      },
+      // Links the old footer pointed to that did not exist.
+      { source: '/services/creative-media/:path*', destination: '/services/digital-marketing', permanent: true },
+      { source: '/services/ai-automation/:path*', destination: '/services/automation-first', permanent: true },
+      { source: '/services/digital-marketing/seo-content', destination: '/services/digital-marketing/seo', permanent: true },
+      { source: '/services/software-development/web-development', destination: '/services/software-development/website-development', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

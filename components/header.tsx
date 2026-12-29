@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLead } from '@/lib/track';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
@@ -71,7 +72,7 @@ export function Header() {
               <Link href="/" className="flex items-center shrink-0 group">
                 <Image
                   src="/WhatsApp_Image_2026-04-30_at_7.30.41_PM-removebg-preview.png"
-                  alt="MetLink" width={559} height={447} priority
+                  alt="MetLink" width={138} height={110} priority
                   className="transition-opacity duration-200 group-hover:opacity-80"
                   style={{ height: '110px', width: 'auto', objectFit: 'contain' }}
                 />
@@ -385,6 +386,7 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
       setSubmitted(true);
+      trackLead('form_submit', { source: 'proposal' });
       setTimeout(onClose, 2800);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');

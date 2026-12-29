@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle } from 'lucide-react';
-import { getAllAutomationTopicSlugs, getAutomationTopic, getAutomationIndustry } from '@/lib/automation-data';
+import { getAllAutomationTopicSlugs, getAutomationTopic, getAutomationIndustry, automationIndustries } from '@/lib/automation-data';
 import { TileIcon } from '@/components/tile-icon';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
 import { FaqAccordion } from '@/components/faq-accordion';
@@ -21,6 +21,10 @@ const PROCESS = [
 
 const accent = '#2B80F0';
 
+// Some automations exist in more than one industry; their titles name the industry.
+const allNames = automationIndustries.flatMap((i) => i.topics.map((t) => t.name));
+const isSharedName = (name: string) => allNames.indexOf(name) !== allNames.lastIndexOf(name);
+
 export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
@@ -35,8 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
 
   return buildMetadata({
     path: `/automation/${industry}/${topic}`,
-    title: [tpData.name, `${indData.name} Automation`, tpData.tagline],
-    description: [tpData.description, tpData.impact, `Part of MetLink's ${indData.name} automation.`, indData.description],
+    title: isSharedName(tpData.name) ? `${tpData.name}: ${indData.name}` : tpData.name,
+    description: [tpData.description, `${tpData.name} for ${indData.name} businesses, from MetLink.`],
   });
 }
 

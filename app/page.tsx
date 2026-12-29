@@ -3,6 +3,7 @@ import { getSection } from '@/lib/get-section';
 import HomeClient, { HeroCMS } from './home-client';
 import { buildMetadata } from '@/lib/seo';
 import { defaults } from '@/lib/default-data';
+import { withLogoUrls } from '@/lib/client-logos';
 
 const defaultHero = defaults.hero as HeroCMS;
 const defaultClients = defaults.clients as { name: string; industry: string; color: string; logo?: string }[];
@@ -16,13 +17,11 @@ const defaultSteps = defaults.process as { num: string; title: string; desc: str
 // trip for every navigation (this was the direct cause of "Home feels slow").
 export const revalidate = 86400;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const hero = (await getSection<HeroCMS>('hero')) ?? defaultHero;
-
+export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/',
-    title: `${hero.headline1} ${hero.headline2} ${hero.headline3} — ${hero.badge}`,
-    description: `${hero.subheadline} ${hero.badge}.`,
+    title: 'AI Automation, CRM, ERP & Web Development',
+    description: 'MetLink builds websites, custom CRM and ERP software, and WhatsApp and AI automation for growing businesses. Based in Indore, working across India.',
   });
 }
 
@@ -43,7 +42,7 @@ export default async function Page() {
   return (
     <HomeClient
       cmsHero={hero ?? defaultHero}
-      cmsClients={Array.isArray(clientsData) && clientsData.length ? clientsData : defaultClients}
+      cmsClients={withLogoUrls(Array.isArray(clientsData) && clientsData.length ? clientsData : defaultClients)}
       cmsTestimonials={Array.isArray(testimonialsData) ? testimonialsData : defaultTestimonials}
       cmsWhyUs={whyUsMerged}
       cmsSteps={Array.isArray(processData) && processData.length ? processData : defaultSteps}

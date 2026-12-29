@@ -18,7 +18,20 @@ export const defaults: Record<string, unknown> = {
   // Company page number strip. Add only numbers you can prove. Empty = hidden.
   stats: [],
 
-  clients: [],
+  // Client logos shown with permission. Uploads from the admin panel also work.
+  clients: [
+    { name: 'AVI-OIL', industry: '', color: '#2B80F0', logo: '/clients/client-01.webp' },
+    { name: 'The Brand Ant', industry: '', color: '#2B80F0', logo: '/clients/client-02.webp' },
+    { name: 'Trinity Agents', industry: '', color: '#2B80F0', logo: '/clients/client-03.webp' },
+    { name: 'Biovikaa Healthcare', industry: '', color: '#2B80F0', logo: '/clients/client-04.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-05.webp' },
+    { name: 'TAKA', industry: '', color: '#2B80F0', logo: '/clients/client-06.webp' },
+    { name: 'Netforte', industry: '', color: '#2B80F0', logo: '/clients/client-07.webp' },
+    { name: 'The Xtrim Podcast', industry: '', color: '#2B80F0', logo: '/clients/client-08.webp' },
+    { name: 'Edition Studio', industry: '', color: '#2B80F0', logo: '/clients/client-09.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-10.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-11.webp' },
+  ],
 
   // Per-section show/hide toggles for the homepage. Toggle back on any time from
   // Admin → Testimonials — the content itself is untouched either way.

@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
 
   return buildMetadata({
     path: `/automation/${industry}`,
-    title: [`${data.name} Automation`, data.tagline],
-    description: [data.tagline, data.description],
+    title: `${data.name} Automation`,
+    description: [data.description, `Automation ideas for ${data.name} businesses, from MetLink in Indore.`, data.tagline],
   });
 }
 

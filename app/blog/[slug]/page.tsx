@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { Clock, ArrowRight } from 'lucide-react';
 import { getPostBySlug, blogPosts } from '@/lib/blog-data';
 import { buildMetadata } from '@/lib/seo';
+import { blogSeo } from '@/lib/blog-seo';
 import { breadcrumbSchema, articleSchema } from '@/lib/schema';
 import { parseLooseDate } from '@/lib/sitemap-utils';
 import { JsonLd } from '@/components/json-ld';
@@ -43,11 +44,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await resolvePost(slug);
   if (!post) return {};
+  const seo = blogSeo[slug];
 
   return buildMetadata({
     path: `/blog/${slug}`,
-    title: post.title,
-    description: post.excerpt,
+    title: seo?.title ?? post.title,
+    description: seo?.description ?? [post.excerpt, `An article on ${post.category} from MetLink.`],
     ogType: 'article',
   });
 }

@@ -35,8 +35,8 @@ export function Footer() {
               <Image
                 src="/WhatsApp_Image_2026-04-30_at_7.30.41_PM-removebg-preview.png"
                 alt="MetLink"
-                width={559}
-                height={447}
+                width={120}
+                height={96}
                 style={{ maxWidth: 120, width: 'auto', height: 'auto', objectFit: 'contain' }}
               />
             </Link>

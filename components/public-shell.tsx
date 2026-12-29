@@ -1,48 +1,43 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/sections/footer';
-import { ChatBot } from '@/components/chatbot';
-import { PopupForm } from '@/components/popup-form';
-import { GlobalMagnetic } from '@/components/global-magnetic';
+import { AnalyticsEvents } from '@/components/analytics-events';
+
+// Not needed for reading the page, so they load after it.
+const ChatBot = dynamic(() => import('@/components/chatbot').then((m) => m.ChatBot), { ssr: false });
+const PopupForm = dynamic(() => import('@/components/popup-form').then((m) => m.PopupForm), { ssr: false });
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/metlink-portal');
 
+  // The page transition plays when moving between pages, not on the first load,
+  // where it would hide the content.
+  const [firstPath] = useState(pathname);
+  const [hasNavigated, setHasNavigated] = useState(false);
+
   // Reset scroll to top on every route change.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    if (pathname !== firstPath) setHasNavigated(true);
+  }, [pathname, firstPath]);
 
   if (isAdmin) return <>{children}</>;
 
   return (
     <>
-      <GlobalMagnetic />
-      {/* Page-transition curtain — replays on each route change */}
-      <div key={pathname} className="page-curtain" aria-hidden />
+      {hasNavigated && <div key={pathname} className="page-curtain" aria-hidden />}
       <Header />
-      {/* AnimatePresence in default (sync) mode — mode="wait" blocks scroll
-          events while waiting for the exit animation to finish, making the
-          page feel frozen. Sync mode lets new page mount immediately. The
-          mobile stacking fix is handled by Lenis + willChange changes. */}
-      <AnimatePresence>
-        <motion.main
-          key={pathname}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
-        >
-          {children}
-        </motion.main>
-      </AnimatePresence>
+      <main key={pathname} className={hasNavigated ? 'animate-slideInUp' : undefined}>
+        {children}
+      </main>
       <Footer />
       <ChatBot />
       <PopupForm />
+      <AnalyticsEvents />
     </>
   );
 }
