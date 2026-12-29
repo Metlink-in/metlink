@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSmtpTransport } from '@/lib/smtp';
 import { connectDB } from '@/lib/mongodb';
 import { SubscriberModel } from '@/lib/models/Subscriber';
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, SITE_EMAIL, SITE_PHONE, SITE_LOCATION } from '@/lib/site-config';
 
 const SOURCE_LABELS: Record<string, string> = {
   contact:    'Contact Page',
@@ -69,23 +69,23 @@ function confirmHtml(name: string) {
   <div style="padding:36px 40px">
     <h2 style="margin:0 0 12px;font-size:22px;color:#0B1628;font-weight:700">We received your inquiry, ${name.split(' ')[0]}!</h2>
     <p style="margin:0 0 20px;font-size:14px;color:#4B5563;line-height:1.6">
-      Thank you for reaching out. Our team reviews every submission personally and will get back to you within <strong>2 business hours</strong> with a tailored response.
+      Thank you for reaching out. Our team reads every enquiry and will get back to you.
     </p>
     <div style="background:#EFF6FF;border-radius:10px;padding:20px 24px;margin-bottom:28px">
       <p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#1D4ED8;text-transform:uppercase;letter-spacing:.06em">While you wait</p>
       <ul style="margin:0;padding-left:18px;font-size:13px;color:#374151;line-height:1.8">
-        <li>Read our <a href="https://metlinkai.com/blog" style="color:#2B80F0;text-decoration:none">blog</a> for AI & automation insights</li>
-        <li>Learn about our <a href="https://metlinkai.com/services" style="color:#2B80F0;text-decoration:none">AI services</a></li>
+        <li>Read our <a href="${SITE_URL}/blog" style="color:#2B80F0;text-decoration:none">blog</a> for guides on software and automation</li>
+        <li>Learn about our <a href="${SITE_URL}/services" style="color:#2B80F0;text-decoration:none">services</a></li>
       </ul>
     </div>
-    <a href="https://metlinkai.com/contact" style="display:inline-block;padding:12px 28px;background:#2B80F0;color:#fff;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none">
+    <a href="${SITE_URL}/contact" style="display:inline-block;padding:12px 28px;background:#2B80F0;color:#fff;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none">
       Visit Our Website →
     </a>
   </div>
   <div style="padding:20px 40px;background:#F9FAFB;border-top:1px solid #E5E7EB">
     <p style="margin:0;font-size:12px;color:#6B7280">
-      MetLink · Indore, Madhya Pradesh, India · 452001<br>
-      <a href="mailto:hello@metlinkai.com" style="color:#2B80F0;text-decoration:none">hello@metlinkai.com</a> · +91 8602333400
+      MetLink · ${SITE_LOCATION}<br>
+      <a href="mailto:${SITE_EMAIL}" style="color:#2B80F0;text-decoration:none">${SITE_EMAIL}</a> · ${SITE_PHONE}
     </p>
   </div>
 </div></body></html>`;
@@ -109,8 +109,8 @@ function subscribeConfirmHtml(email: string) {
   </div>
   <div style="padding:20px 40px;background:#F9FAFB;border-top:1px solid #E5E7EB">
     <p style="margin:0;font-size:12px;color:#6B7280">
-      MetLink · Indore, Madhya Pradesh, India · 452001<br>
-      <a href="mailto:hello@metlinkai.com" style="color:#2B80F0;text-decoration:none">hello@metlinkai.com</a> · +91 8602333400
+      MetLink · ${SITE_LOCATION}<br>
+      <a href="mailto:${SITE_EMAIL}" style="color:#2B80F0;text-decoration:none">${SITE_EMAIL}</a> · ${SITE_PHONE}
       · <a href="${SITE_URL}/api/unsubscribe?email=${encodeURIComponent(email)}" style="color:#9CA3AF;text-decoration:underline">Unsubscribe</a>
     </p>
   </div>
@@ -129,7 +129,7 @@ export async function POST(req: NextRequest) {
     const smtp = await getSmtpTransport();
     if (!smtp) {
       console.warn('[contact] SMTP not configured');
-      return NextResponse.json({ error: 'Email service not configured. Please contact us at hello@metlinkai.com' }, { status: 503 });
+      return NextResponse.json({ error: `Email service not configured. Please contact us at ${SITE_EMAIL} or ${SITE_PHONE}.` }, { status: 503 });
     }
     const { transport, cfg } = smtp;
     const isNewsletter = source === 'newsletter' || source === 'footer';
@@ -176,6 +176,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('[contact] sendMail error:', err);
-    return NextResponse.json({ error: 'Failed to send email. Please try again.' }, { status: 500 });
+    return NextResponse.json({ error: `We could not send your message. Please try again, or call us on ${SITE_PHONE}.` }, { status: 500 });
   }
 }

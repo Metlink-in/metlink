@@ -340,7 +340,7 @@ export const industries: Industry[] = [
         'A fast, lean MVP gets you in front of real customers and investors sooner, shortening the time to your first revenue or funding round.',
         f('MVP')),
       t('AI Product Development', 'ai-product-development', '🤖', 'AI at Your Core.',
-        'AI-first product development for startups that builds intelligence into the core of the product, not bolted on as an afterthought.',
+        'Product development for startups that builds intelligence into the core of the product, not bolted on as an afterthought.',
         'Building AI into your core product from day one creates a differentiated offering that can command premium pricing against non-AI competitors.',
         f('AI product')),
       t('Technical Co-Founder Support', 'technical-cofounder-support', '🧑‍💻', 'Your Tech Partner.',

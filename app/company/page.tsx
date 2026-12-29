@@ -11,9 +11,9 @@ export const revalidate = 86400;
 export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/company',
-    title: 'About MetLink — AI Marketing & Development Agency',
+    title: 'About Us',
     description:
-      'An AI-first marketing and development agency, founded on the belief that every business deserves access to world-class technology, creativity, and strategic thinking.',
+      'MetLink is a software and marketing company in Indore building websites, CRM, ERP and automation for growing businesses. Meet the team.',
   });
 }
 
@@ -28,14 +28,6 @@ interface Value { title: string; desc: string }
 interface TeamMember { name: string; role: string; specialty: string; initials: string; color: string; image?: string }
 interface Milestone { year: string; event: string; desc: string }
 interface Stat { value: string; label: string }
-
-const fallbackMilestones: Milestone[] = [
-  { year: '2022', event: 'MetLink Founded',       desc: 'Started as a 3-person digital marketing consultancy in Indore.' },
-  { year: '2023', event: 'AI Division Launch',    desc: 'Expanded into AI development, delivering first custom ML models.' },
-  { year: '2024', event: '50 Clients Milestone',  desc: 'Crossed 50 active clients across 10+ industries globally.' },
-  { year: '2025', event: 'Software Studio',       desc: 'Launched full-service software development — web, mobile, cloud.' },
-  { year: '2026', event: 'Global Expansion',      desc: "Serving clients across multiple countries as India's leading AI-first marketing & development agency." },
-];
 
 export default async function CompanyPage() {
   const [companyData, valuesData, teamData, timelineData, statsData] = await Promise.all([
@@ -56,7 +48,7 @@ export default async function CompanyPage() {
         company={companyData ?? {}}
         valuesList={valuesData ?? []}
         teamList={teamData ?? []}
-        milestonesList={timelineData?.length ? timelineData : fallbackMilestones}
+        milestonesList={timelineData ?? []}
         statsList={(statsData ?? []).map(s => [s.value, s.label])}
       />
     </>

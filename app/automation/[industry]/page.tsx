@@ -78,7 +78,7 @@ export default async function AutomationIndustryPage({ params }: { params: Promi
                 </div>
                 <div className="hidden md:block w-px" style={{ background: 'rgba(255,255,255,0.12)' }} />
                 <div className="md:w-2/5 flex flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: accent }}>Business Impact</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: accent }}>The goal</p>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="w-6 h-6 mt-0.5 flex-shrink-0" style={{ color: accent }} />
                     <span className="text-lg font-bold leading-snug" style={{ color: '#FFFFFF' }}>{tp.impact}</span>

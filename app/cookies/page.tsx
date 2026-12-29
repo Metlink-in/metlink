@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
+import { SITE_EMAIL } from '@/lib/site-config';
 import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -74,7 +75,7 @@ export default function CookiesPage() {
             <p>This data is used solely for internal analytics, service improvement, and user experience optimisation.</p>
 
             <H2>5. Third-Party Cookies</H2>
-            <p>We may allow authorised third-party analytics and advertising services to place cookies through our site. We do not control third-party cookies; their use is governed by the respective third party&apos;s privacy and cookie policies. A current list of third-party cookie providers is available on request at <a href="mailto:privacy@metlink.in">privacy@metlink.in</a>.</p>
+            <p>We may allow authorised third-party analytics and advertising services to place cookies through our site. We do not control third-party cookies; their use is governed by the respective third party&apos;s privacy and cookie policies. A current list of third-party cookie providers is available on request at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>6. Legal Basis for Cookie Use</H2>
             <ul>
@@ -95,7 +96,7 @@ export default function CookiesPage() {
             <p>We will not sell your personal data to third parties. We respect applicable Indian data protection laws that govern the collection and processing of digital identifiers as personal information.</p>
 
             <H2>9. Cookies and Children</H2>
-            <p>Our website is not directed to individuals under 18 years of age. We do not knowingly use cookies to collect personal data from minors. If you believe a minor has interacted with our site, please contact us at <a href="mailto:privacy@metlink.in">privacy@metlink.in</a>.</p>
+            <p>Our website is not directed to individuals under 18 years of age. We do not knowingly use cookies to collect personal data from minors. If you believe a minor has interacted with our site, please contact us at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>10. Updates to This Cookie Policy</H2>
             <p>We may update this Cookie Policy from time to time. The &lsquo;Last Updated&rsquo; date at the top of this document will reflect the most recent revision. We encourage you to review this policy periodically.</p>
@@ -103,8 +104,8 @@ export default function CookiesPage() {
             <H2>11. Contact Us</H2>
             <Table rows={[
               ['Company', 'Metlink (MSME Registered)'],
-              ['Email', 'privacy@metlink.in'],
-              ['Legal', 'legal@metlink.in'],
+              ['Email', SITE_EMAIL],
+              ['Legal', SITE_EMAIL],
               ['Website', 'metlinkai.com'],
               ['Location', 'Indore, Madhya Pradesh, India — 452001'],
               ['Mobile', '+91 8602333400'],

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * Counts a numeric value up from 0 when it scrolls into view.
  * Preserves any prefix (e.g. "$") and suffix (e.g. "+", "%", "M+") from the
- * source string, so "$5M+", "450+", "80%" all animate their number part.
+ * source string, so "$5M+", "25+", "99%" all animate their number part.
  */
 export function CountUp({ value, duration = 1600 }: { value: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);

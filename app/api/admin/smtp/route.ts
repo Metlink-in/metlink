@@ -1,3 +1,4 @@
+import { SITE_EMAIL } from '@/lib/site-config';
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { SiteContent } from '@/lib/models/SiteContent';
@@ -17,7 +18,7 @@ export async function GET() {
     secure:  d.secure  || process.env.SMTP_SECURE  || 'false',
     user:    d.user    || process.env.SMTP_USER    || '',
     hasPass: !!(d.pass || process.env.SMTP_PASS),
-    to:      d.to      || process.env.CONTACT_TO   || 'hello@metlink.in',
+    to:      d.to      || process.env.CONTACT_TO   || SITE_EMAIL,
   });
 }
 
@@ -34,7 +35,7 @@ export async function PUT(req: NextRequest) {
     port:   body.port?.trim()   || prev.port   || '587',
     secure: body.secure         ?? prev.secure ?? 'false',
     user:   body.user?.trim()   || prev.user   || '',
-    to:     body.to?.trim()     || prev.to     || 'hello@metlink.in',
+    to:     body.to?.trim()     || prev.to     || SITE_EMAIL,
     pass:   body.pass?.trim()   ? body.pass.trim() : (prev.pass ?? ''),
   };
 

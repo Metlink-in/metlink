@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Send, MessageSquare, Sparkles, Minimize2 } from 'lucide-react';
 import { WhatsAppButton } from '@/components/whatsapp-button';
+import { SITE_EMAIL } from '@/lib/site-config';
 
 const QUICK_REPLIES = [
   'What AI services do you offer?',
@@ -41,7 +42,7 @@ export function ChatBot() {
       const data = await res.json();
       setMessages(p => [...p, { role: 'bot', text: data.reply }]);
     } catch {
-      setMessages(p => [...p, { role: 'bot', text: 'Sorry, I\'m having trouble connecting. Please email us at hello@metlink.in.' }]);
+      setMessages(p => [...p, { role: 'bot', text: `Sorry, I'm having trouble connecting. Please email us at ${SITE_EMAIL}.` }]);
     } finally {
       setTyping(false);
     }

@@ -3,52 +3,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { defaults } from '@/lib/default-data';
 
 interface FooterLink { label: string; href: string; }
 interface FooterColumn { heading: string; links: FooterLink[]; }
 
-const defaultColumns: FooterColumn[] = [
-  {
-    heading: 'Services',
-    links: [
-      { label: 'Digital Marketing',  href: '/services/digital-marketing' },
-      { label: 'Generative AI',       href: '/services/generative-ai' },
-      { label: 'AI & ML',             href: '/services/ai-ml' },
-      { label: 'Software Dev',        href: '/services/software-development' },
-      { label: 'Automation First',    href: '/services/automation-first' },
-    ],
-  },
-  {
-    heading: 'Industries',
-    links: [
-      { label: 'Finance',     href: '/industries/finance' },
-      { label: 'Healthcare',  href: '/industries/healthcare' },
-      { label: 'Retail',      href: '/industries/retail' },
-      { label: 'Logistics',   href: '/industries/logistics' },
-      { label: 'Startup',     href: '/industries/startup' },
-    ],
-  },
-  {
-    heading: 'Resources',
-    links: [
-      { label: 'Blog',    href: '/blog' },
-      { label: 'Product', href: '/product' },
-    ],
-  },
-  {
-    heading: 'Company',
-    links: [
-      { label: 'About Us',        href: '/company' },
-      { label: 'Contact',         href: '/contact' },
-      { label: 'Privacy Policy',  href: '/privacy' },
-      { label: 'Terms of Service',href: '/terms' },
-      { label: 'Cookie Policy',   href: '/cookies' },
-    ],
-  },
-];
+const defaultFooter = defaults.footer as { tagline: string; copyright: string; columns: FooterColumn[] };
+const defaultColumns = defaultFooter.columns;
 
 export function Footer() {
-  const [footerCms, setFooterCms] = useState<{ tagline: string; copyright: string; columns?: FooterColumn[] }>({ tagline: 'AI-first marketing and high-performance software for ambitious businesses.', copyright: 'MetLink. All rights reserved.' });
+  const [footerCms, setFooterCms] = useState<{ tagline: string; copyright: string; columns?: FooterColumn[] }>(defaultFooter);
   const [social, setSocial] = useState({ twitter: '#', linkedin: '#', instagram: 'https://www.instagram.com/metlinkai/' });
 
   const columns = footerCms.columns?.length ? footerCms.columns : defaultColumns;

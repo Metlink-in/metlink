@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://metlink.in',
+    url: SITE_URL,
     siteName: 'MetLink',
     title: 'MetLink — AI Marketing & Development Agency',
     description: 'AI-powered marketing, creative media, and software development for ambitious businesses.',

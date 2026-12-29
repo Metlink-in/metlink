@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle, ChevronDown } from 'lucide-react';
-import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
+import { FadeIn } from '@/components/fade-in';
 import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { useBudgetOptions } from '@/lib/use-budget-options';
+import { SITE_EMAIL, SITE_PHONE, SITE_LOCATION } from '@/lib/site-config';
 
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Contact', path: '/contact' },
 ];
 
-const services = ['Digital Marketing','Performance Marketing','SEO & Content','Social Media','Brand Identity','Video Production','Web Development','Mobile App','AI Development','Business Automation','Data Science','Other'];
+const services = ['Website Development','Ecommerce Website','CRM','ERP','Tally Integration','WhatsApp Automation','Business Automation','Digital Marketing','SEO','Social Media','Mobile App','AI Development','Other'];
 
 export default function ContactPage() {
   const budgetOptions = [...useBudgetOptions(), "Let's Discuss"];
@@ -25,10 +26,10 @@ export default function ContactPage() {
   const [error, setError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [info, setInfo] = useState({
-    email: 'hello@metlink.in', emailNote: 'Reply within 2 hours',
-    phone: '+91 8602333400',   phoneNote: '9AM to 6PM IST',
-    location: 'Indore, MP, India', locationNote: 'By appointment',
-    responseTime: '< 2 Hours',
+    email: SITE_EMAIL, emailNote: 'Write to us any time',
+    phone: SITE_PHONE, phoneNote: 'Call or WhatsApp',
+    location: SITE_LOCATION, locationNote: 'By appointment',
+    responseTime: '',
   });
 
   useEffect(() => {
@@ -134,7 +135,7 @@ export default function ContactPage() {
                     { Icon: Phone,  label: 'Phone',         val: info.phone,        note: info.phoneNote,    href: `tel:${info.phone.replace(/\s/g,'')}` },
                     { Icon: MapPin, label: 'Location',      val: info.location,     note: info.locationNote, href: '#' },
                     { Icon: Clock,  label: 'Response Time', val: info.responseTime, note: 'Business hours',  href: '#' },
-                  ].map(({ Icon, label, val, note, href }) => (
+                  ].filter(row => row.val).map(({ Icon, label, val, note, href }) => (
                     <a key={label} href={href}
                       className="group flex items-center gap-4 py-3 transition-all rounded-xl px-3 -mx-3"
                       style={{}}
@@ -159,10 +160,10 @@ export default function ContactPage() {
                 style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <p className="text-[10px] uppercase tracking-[0.25em] mb-5" style={{ color: 'rgba(255,255,255,0.35)' }}>Why MetLink</p>
                 {[
-                  { num: '01', t: 'Ship in 7 Days',      d: 'First working deliverable within one week of kickoff.' },
-                  { num: '02', t: 'AI-First Approach',   d: 'Every solution integrates cutting-edge AI for 10x leverage.' },
-                  { num: '03', t: 'Measurable Results',  d: 'We define KPIs upfront and are accountable to every one.' },
-                  { num: '04', t: 'NDA on Day One',      d: 'Your ideas and data are fully protected from the first call.' },
+                  { num: '01', t: 'Written quote',     d: 'You get the scope, price and timeline in writing before work starts.' },
+                  { num: '02', t: 'One team',          d: 'The same team handles planning, build, launch and support.' },
+                  { num: '03', t: 'Built to fit',      d: 'We build around how your business works today.' },
+                  { num: '04', t: 'See it early',      d: 'We show you working screens in stages so you can correct things.' },
                 ].map(({ num, t, d }) => (
                   <div key={num} className="flex gap-4 items-start">
                     <span className="text-[10px] font-black mt-0.5 shrink-0 w-6" style={{ color: 'rgba(43,128,240,0.6)' }}>{num}</span>
@@ -177,7 +178,7 @@ export default function ContactPage() {
               {/* Trusted industries */}
               <div className="rounded-2xl p-6"
                 style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <p className="text-[10px] uppercase tracking-[0.25em] mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Trusted by Industries</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Industries we build for</p>
                 <div className="flex flex-wrap gap-2">
                   {['FinTech','Healthcare','E-Commerce','SaaS','Real Estate','Startups','EdTech','Logistics'].map(t => (
                     <span key={t} className="px-3 py-1.5 rounded-lg text-[10px] font-semibold uppercase tracking-wider"
@@ -206,7 +207,7 @@ export default function ContactPage() {
                       </div>
                       <h3 className="text-3xl font-light mb-3 tracking-tight" style={{ color: '#FFFFFF' }}>Inquiry Received</h3>
                       <p className="mb-8 text-base font-light" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                        We will be in touch within 2 business hours.
+                        Thank you. We have received your enquiry and will contact you.
                       </p>
                       <Link href="/blog"
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all hover:brightness-110"
@@ -221,7 +222,7 @@ export default function ContactPage() {
                           Project Inquiry
                         </h2>
                         <p className="text-sm font-light" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                          Share your vision and we will craft a tailored strategy within 24 hours.
+                          Tell us what you need. We will reply with questions or a written quote.
                         </p>
                       </div>
 
@@ -323,7 +324,7 @@ export default function ContactPage() {
                         </button>
 
                         <p className="text-center text-[10px] uppercase tracking-[0.2em]" style={{ color: 'rgba(255,255,255,0.25)' }}>
-                          Privacy Protected &bull; No Spam Guaranteed
+                          We use your details only to reply to you
                         </p>
                       </form>
                     </>
@@ -333,22 +334,6 @@ export default function ContactPage() {
             </FadeIn>
           </div>
         </div>
-      </section>
-
-      {/* ── Bottom info strip ── */}
-      <section className="py-10 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)', background: '#060D1A' }}>
-        <StaggerChildren className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-6 text-center">
-          {[
-            { val: '< 2 hrs',  label: 'Average Response' },
-            { val: '150+',     label: 'Projects Delivered' },
-            { val: '94%',      label: 'Client Retention' },
-          ].map(({ val, label }) => (
-            <StaggerItem key={label}>
-              <p className="text-3xl font-light mb-1 tracking-tight" style={{ color: '#FFFFFF' }}>{val}</p>
-              <p className="text-xs uppercase tracking-[0.2em]" style={{ color: 'rgba(255,255,255,0.35)' }}>{label}</p>
-            </StaggerItem>
-          ))}
-        </StaggerChildren>
       </section>
 
     </div>

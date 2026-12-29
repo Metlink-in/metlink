@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Star, Megaphone, Palette, Bot, Code, ChevronLeft, ChevronRight, Target, Users, DollarSign, Repeat, CalendarDays, Video, FileText, Rocket } from 'lucide-react';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
-import { CountUp } from '@/components/count-up';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { FaqAccordion } from '@/components/faq-accordion';
 
@@ -370,13 +369,7 @@ interface Props {
 
 /* ─── FAQ Section ───────────────────────────────────────────── */
 
-const faqs = [
-  { q: 'How do I know AI automation will actually produce ROI for my business?', a: 'We start every engagement by mapping your existing workflows and identifying high-impact automation opportunities. Before writing a single line of code we define measurable KPIs: cost savings, time reduction, conversion lift, and tie our delivery milestones to those numbers.' },
-  { q: 'Can you integrate AI into my existing systems without disrupting my current tech stack?', a: 'Yes. We design integrations as thin adapters around your existing infrastructure, no rip-and-replace required. We support REST, GraphQL, webhooks, and direct database connections, so your current tools keep working while AI enhances them.' },
-  { q: 'How do you ensure AI security and data protection?', a: 'All models run inside your cloud environment or a dedicated VPC. Your data never flows through third-party training pipelines. We follow SOC 2-aligned practices: encryption at rest and in transit, role-based access, audit logging, and regular penetration testing.' },
-  { q: 'What does working with you look like: project-based or ongoing support?', a: 'Both. For discrete builds we run fixed-scope sprints with weekly demos. For ongoing work we operate as an embedded team with a dedicated Slack channel, sprint planning, and a shared roadmap. Most clients start with a project and move to a retainer once they see results.' },
-  { q: 'How long does it take to build an AI agent or custom application?', a: 'A focused AI agent is typically live in 2 to 4 weeks. A full-stack application with AI features runs 6 to 12 weeks depending on integrations. We share a working prototype within the first 7 days of every engagement so you see real progress immediately.' },
-];
+const faqs: { q: string; a: string }[] = [];
 
 function FAQSection() {
   return (
@@ -427,7 +420,7 @@ const heroCopy = {
 /* ─── Get Started steps ─────────────────────────────────────── */
 
 const getStartedSteps = [
-  { Icon: CalendarDays, title: '1. Contact Us',        desc: 'Fill out the contact form protected by NDA, book a calendar and schedule a Zoom Meeting with our experts.' },
+  { Icon: CalendarDays, title: '1. Contact Us',        desc: 'Fill in the contact form, call or WhatsApp us.' },
   { Icon: Video,        title: '2. Get a Consultation', desc: 'Get on a call with our team to know the feasibility of your project idea.' },
   { Icon: FileText,     title: '3. Get a Cost Estimate', desc: 'Based on the project requirements, we share a project proposal with budget and timeline estimates.' },
   { Icon: Rocket,       title: '4. Project Kickoff',    desc: 'Once the project is signed, we bring together a team from a range of disciplines to kick start your project.' },
@@ -575,32 +568,13 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
           </FadeIn>
         </div>
 
-        {/* ── Stats cards ── */}
-        <div className="relative z-10 pb-10 pt-2 px-4">
-          <div className="max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { val: hero.stat1Value, lbl: hero.stat1Label, Icon: Target },
-              { val: hero.stat2Value, lbl: hero.stat2Label, Icon: Users },
-              { val: hero.stat3Value, lbl: hero.stat3Label, Icon: DollarSign },
-              { val: hero.stat4Value, lbl: hero.stat4Label, Icon: Repeat },
-            ].map(({ val, lbl, Icon }, i) => (
-              <div key={i} className="flex flex-col items-center text-center px-4 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <Icon className="w-3.5 h-3.5 mb-1.5" style={{ color: '#5FA8FF' }} />
-                <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: 'clamp(1rem,1.4vw,1.25rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}><CountUp value={val} /></p>
-                <p className="text-[9px] uppercase tracking-[0.15em] mt-1" style={{ color: 'rgba(255,255,255,0.45)' }}>{lbl}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </section>
 
       {/* ══ INTEGRATIONS ════════════════════════════════════════ */}
       <section className="relative isolate py-12 overflow-hidden" style={{ background: '#0B1628', borderTop: BDR, borderBottom: BDR }}>
         <SectionBackdrop behind />
         <FadeIn className="text-center mb-10 px-4">
-          <p className="label-overline">Trusted Integrations &amp; Partners</p>
+          <p className="label-overline">Tools we work with</p>
         </FadeIn>
         <div
           className="relative"
@@ -789,7 +763,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
             style={{ background: 'linear-gradient(to right, transparent, rgba(43,128,240,0.45) 18%, rgba(43,128,240,0.45) 82%, transparent)' }} />
 
           <FadeIn className="text-center mb-10">
-            <p className="label-overline">Trusted by World&apos;s Best</p>
+            <p className="label-overline">Our clients</p>
           </FadeIn>
 
           {/* Infinite auto-scroll loop, pauses on hover */}
@@ -810,7 +784,7 @@ export default function HomeClient({ cmsHero, cmsClients, cmsTestimonials, cmsWh
           {/* Bottom divider with label */}
           <div className="flex items-center gap-5">
             <span className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(43,128,240,0.4))' }} />
-            <span className="label-overline whitespace-nowrap">More than 15 brands</span>
+            <span className="label-overline whitespace-nowrap">Brands we have worked with</span>
             <span className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(43,128,240,0.4))' }} />
           </div>
         </div>

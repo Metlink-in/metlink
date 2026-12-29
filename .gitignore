@@ -30,3 +30,4 @@ Vedio asset/
 
 image asset/
 !.env.example
+blog-backup-*.json

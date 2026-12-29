@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
+import { SITE_EMAIL } from '@/lib/site-config';
 import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -53,10 +54,10 @@ export default function TermsPage() {
             <p>Services are provided by Metlink (an MSME-registered proprietary firm under Indian law), headquartered in Indore, Madhya Pradesh, India — 452001.</p>
             <Table rows={[
               ['Company', 'Metlink (MSME-registered, Proprietary Firm)'],
-              ['General Enquiries', 'hello@metlink.in'],
-              ['Legal / Contracts', 'legal@metlink.in'],
-              ['Privacy', 'privacy@metlink.in'],
-              ['Support', 'support@metlink.in'],
+              ['General Enquiries', SITE_EMAIL],
+              ['Legal / Contracts', SITE_EMAIL],
+              ['Privacy', SITE_EMAIL],
+              ['Support', SITE_EMAIL],
               ['Website', 'metlinkai.com'],
               ['Address', 'Indore, Madhya Pradesh, India — 452001'],
             ]} hideHeader />
@@ -90,7 +91,7 @@ export default function TermsPage() {
             <H3>6d. Client Data</H3>
             <p>The Client retains ownership of all data, content, and materials provided to Metlink for the purpose of service delivery. The Client grants Metlink a limited, non-exclusive licence to use such materials solely to perform the agreed services.</p>
             <H3>6e. Portfolio &amp; Marketing Rights</H3>
-            <p>Unless expressly prohibited in writing, Metlink reserves the right to reference the Client&apos;s name and describe the nature of services in Metlink&apos;s marketing materials. Metlink shall not display screenshots, specific outputs, or identifiable Client data publicly without prior written consent. Clients may opt out by written notice to <a href="mailto:hello@metlink.in">hello@metlink.in</a>.</p>
+            <p>Unless expressly prohibited in writing, Metlink reserves the right to reference the Client&apos;s name and describe the nature of services in Metlink&apos;s marketing materials. Metlink shall not display screenshots, specific outputs, or identifiable Client data publicly without prior written consent. Clients may opt out by written notice to <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>7. Confidentiality</H2>
             <p>Both parties agree to keep confidential any non-public information disclosed in connection with the engagement, including business processes, technical specifications, pricing, API keys, credentials, and client data. This obligation survives termination of any service engagement for two (2) years.</p>
@@ -118,7 +119,7 @@ export default function TermsPage() {
             <p>Unless otherwise specified in the SOW, each project phase includes a reasonable number of revisions as agreed at project kickoff. Additional revision rounds beyond the agreed scope will be billed at Metlink&apos;s standard hourly rate.</p>
             <H3>9f. Scope Changes</H3>
             <p>Any changes to the agreed scope of work must be submitted in writing and executed under a separate change order or amended SOW. Metlink is not obligated to commence scope change work until a written change order is signed.</p>
-            <p>All cancellation and refund requests must be submitted to: <a href="mailto:hello@metlink.in">hello@metlink.in</a></p>
+            <p>All cancellation and refund requests must be submitted to: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a></p>
 
             <H2>10. Support &amp; Service Levels</H2>
             <Table rows={[
@@ -170,7 +171,7 @@ export default function TermsPage() {
             </ul>
 
             <H2>20. Privacy &amp; Data Protection</H2>
-            <p>Your use of our Website and services is governed by our <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookie Policy</Link>. Metlink processes personal data in accordance with the Digital Personal Data Protection Act, 2023. For privacy-related enquiries, contact <a href="mailto:privacy@metlink.in">privacy@metlink.in</a>.</p>
+            <p>Your use of our Website and services is governed by our <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookie Policy</Link>. Metlink processes personal data in accordance with the Digital Personal Data Protection Act, 2023. For privacy-related enquiries, contact <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>21. Force Majeure</H2>
             <p>Metlink shall not be liable for delays or failure to perform its obligations where caused by circumstances beyond its reasonable control, including acts of God, government restrictions, power outages, internet disruptions, pandemics, cyberattacks on third-party infrastructure, or third-party platform failures.</p>
@@ -184,10 +185,10 @@ export default function TermsPage() {
             <H2>24. Contact Us</H2>
             <Table rows={[
               ['Company', 'Metlink (MSME-Registered Proprietary Firm)'],
-              ['General Enquiries', 'hello@metlink.in'],
-              ['Legal / Contracts', 'legal@metlink.in'],
-              ['Privacy', 'privacy@metlink.in'],
-              ['Support', 'support@metlink.in'],
+              ['General Enquiries', SITE_EMAIL],
+              ['Legal / Contracts', SITE_EMAIL],
+              ['Privacy', SITE_EMAIL],
+              ['Support', SITE_EMAIL],
               ['Website', 'metlinkai.com'],
               ['Address', 'Indore, Madhya Pradesh, India — 452001'],
             ]} hideHeader />

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
+import { SITE_EMAIL } from '@/lib/site-config';
 import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -111,7 +112,7 @@ export default function PrivacyPage() {
               <li>Periodic internal security reviews and access audits</li>
               <li>Internal data provenance, integrity, and deletion policies</li>
             </ul>
-            <p style={{ color: 'rgba(255,255,255,0.45)', fontStyle: 'italic', fontSize: '0.85rem' }}>Note: Metlink is a growing agency; security practices are implemented commensurate with operational scale. Enterprise clients requiring certified standards (SOC 2, ISO 27001) should contact legal@metlink.in before engagement.</p>
+            <p style={{ color: 'rgba(255,255,255,0.45)', fontStyle: 'italic', fontSize: '0.85rem' }}>Note: Metlink is a growing agency; security practices are implemented commensurate with operational scale. Enterprise clients requiring certified standards (SOC 2, ISO 27001) should contact {SITE_EMAIL} before engagement.</p>
 
             <H2>7. Your Rights Under the DPDP Act, 2023</H2>
             <ul>
@@ -121,14 +122,14 @@ export default function PrivacyPage() {
               <li><strong>Right to Nominate:</strong> Nominate another individual to exercise your rights in the event of your death or incapacity.</li>
               <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for data processing at any time (subject to legal obligations).</li>
             </ul>
-            <p>To exercise any of these rights, contact us at: <a href="mailto:privacy@metlink.in">privacy@metlink.in</a></p>
+            <p>To exercise any of these rights, contact us at: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a></p>
 
             <H2>8. Third-Party Services &amp; Data Transfers</H2>
             <p>Our services rely on third-party integrations including cloud providers (AWS, GCP, Azure), AI platforms (OpenAI, Anthropic), automation tools (Make, LangChain), and database services (Supabase, Pinecone). Each provider maintains its own privacy and security standards.</p>
-            <p>Where data is transferred outside India, we ensure equivalent safeguards through contractual, technical, or organisational measures consistent with the DPDP Act, 2023. A list of key subprocessors is available on request at <a href="mailto:legal@metlink.in">legal@metlink.in</a>.</p>
+            <p>Where data is transferred outside India, we ensure equivalent safeguards through contractual, technical, or organisational measures consistent with the DPDP Act, 2023. A list of key subprocessors is available on request at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>9. Data Processing Agreement (DPA)</H2>
-            <p>Where Metlink processes personal data on behalf of a Client as a data processor, the parties may enter into a separate Data Processing Agreement. Clients requiring a formal DPA should request one at <a href="mailto:legal@metlink.in">legal@metlink.in</a>.</p>
+            <p>Where Metlink processes personal data on behalf of a Client as a data processor, the parties may enter into a separate Data Processing Agreement. Clients requiring a formal DPA should request one at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.</p>
 
             <H2>10. Intellectual Property in AI Outputs</H2>
             <ul>
@@ -142,7 +143,7 @@ export default function PrivacyPage() {
             <p>We collect only the information necessary to perform our services. We do not use collected data to train proprietary AI models for commercial resale, sell datasets, or perform analytics unrelated to your project.</p>
 
             <H2>12. Children&apos;s Privacy</H2>
-            <p>Our website and services are not directed to individuals under the age of 18. We do not knowingly collect personal data from minors. If you believe a minor has provided us with personal information, contact us immediately at <a href="mailto:privacy@metlink.in">privacy@metlink.in</a> for deletion.</p>
+            <p>Our website and services are not directed to individuals under the age of 18. We do not knowingly collect personal data from minors. If you believe a minor has provided us with personal information, contact us immediately at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> for deletion.</p>
 
             <H2>13. Cookies</H2>
             <p>Our website uses cookies and similar technologies. Please refer to our <Link href="/cookies">Cookie Policy</Link> for full details on the types of cookies we use, their purpose, and how to manage your preferences.</p>
@@ -158,7 +159,7 @@ export default function PrivacyPage() {
             <H2>15. Grievance Officer</H2>
             <Table rows={[
               ['Name', 'Grievance Officer, Metlink'],
-              ['Email', 'privacy@metlink.in'],
+              ['Email', SITE_EMAIL],
               ['Address', 'Metlink, Indore, Madhya Pradesh, India — 452001'],
               ['Response Time', 'Within 30 days of receipt of complaint'],
             ]} headers={['', '']} hideHeader />
@@ -167,9 +168,9 @@ export default function PrivacyPage() {
             <Table rows={[
               ['Company', 'Metlink (MSME Registered)'],
               ['Website', 'metlinkai.com'],
-              ['Privacy Enquiries', 'privacy@metlink.in'],
-              ['Legal / DPA', 'legal@metlink.in'],
-              ['General', 'hello@metlink.in'],
+              ['Privacy Enquiries', SITE_EMAIL],
+              ['Legal / DPA', SITE_EMAIL],
+              ['General', SITE_EMAIL],
               ['Mobile', '+91 8602333400'],
               ['Location', 'Indore, Madhya Pradesh, India — 452001'],
             ]} headers={['', '']} hideHeader />

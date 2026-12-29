@@ -99,25 +99,25 @@ export function PopupForm() {
             />
 
             <p className="text-[10px] font-black uppercase tracking-[0.35em] mb-3" style={{ color: '#5FA8FF' }}>
-              Limited Spots Available
+              Free consultation
             </p>
             <h2 className="text-2xl font-black text-white leading-tight mb-3">
-              Schedule Your<br />
+              Get Your<br />
               <span style={{ color: '#5FA8FF' }}>
-                Success Story
+                Free Proposal
               </span>
             </h2>
             <p className="text-sm leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.45)' }}>
-              Join 250+ businesses growing with AI-powered marketing and development.
+              Tell us what you need and get a written quote.
             </p>
 
             {/* Trust points */}
             <div className="space-y-3">
               {[
-                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Average 70% revenue growth',  color: '#2B80F0' },
-                { icon: <Clock className="w-3.5 h-3.5" />,      text: 'First deliverables in 7 days', color: '#2B80F0' },
-                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'NDA signed before we begin',   color: '#2B80F0' },
-                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'AI-powered execution',         color: '#2B80F0' },
+                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Written quote before work starts',  color: '#2B80F0' },
+                { icon: <Clock className="w-3.5 h-3.5" />,      text: 'One team from plan to launch', color: '#2B80F0' },
+                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'Built around how you work',   color: '#2B80F0' },
+                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'Based in Indore',         color: '#2B80F0' },
               ].map(p => (
                 <div key={p.text} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
@@ -151,13 +151,13 @@ export function PopupForm() {
                   <CheckCircle className="w-10 h-10 text-white" />
                 </div>
                 <h3 className="text-2xl font-black mb-2" style={{ color: '#FFFFFF' }}>You&apos;re In!</h3>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Our strategy team will reach out within 24 hours.</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Thank you. We have received your enquiry and will contact you.</p>
               </div>
             ) : (
               <>
                 <div className="mb-7">
                   <h3 className="text-xl font-black mb-1" style={{ color: '#FFFFFF' }}>Get My Free Proposal</h3>
-                  <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Complete the form and we&apos;ll validate your idea now.</p>
+                  <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Fill in the form and we&apos;ll reply about your project.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -236,7 +236,7 @@ export function PopupForm() {
                   </button>
 
                   <p className="text-center text-[10px] font-bold" style={{ color: '#2B80F0' }}>
-                    ✓ Your idea is 100% protected by our Non Disclosure Agreement.
+                    We use your details only to reply to you.
                   </p>
                 </form>
               </>

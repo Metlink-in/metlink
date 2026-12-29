@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import { connectDB } from './mongodb';
 import { SiteContent } from './models/SiteContent';
+import { SITE_EMAIL } from './site-config';
 
 export interface SmtpConfig {
   host: string;
@@ -24,7 +25,7 @@ export async function getSmtpConfig(): Promise<SmtpConfig> {
       secure:  (d.secure || process.env.SMTP_SECURE) === 'true',
       user:    d.user    || process.env.SMTP_USER   || '',
       pass:    d.pass    || process.env.SMTP_PASS   || '',
-      to:      d.to      || process.env.CONTACT_TO  || 'hello@metlinkai.com',
+      to:      d.to      || process.env.CONTACT_TO  || SITE_EMAIL,
       fromName: d.fromName || process.env.SMTP_FROM_NAME || 'Metlink-AI',
       replyTo: d.replyTo || process.env.SMTP_REPLY_TO || '',
     };
@@ -35,7 +36,7 @@ export async function getSmtpConfig(): Promise<SmtpConfig> {
       secure:  process.env.SMTP_SECURE === 'true',
       user:    process.env.SMTP_USER   || '',
       pass:    process.env.SMTP_PASS   || '',
-      to:      process.env.CONTACT_TO  || 'hello@metlinkai.com',
+      to:      process.env.CONTACT_TO  || SITE_EMAIL,
       fromName: process.env.SMTP_FROM_NAME || 'Metlink-AI',
       replyTo: process.env.SMTP_REPLY_TO || '',
     };

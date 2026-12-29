@@ -4,6 +4,7 @@ import { serviceCategories } from '@/lib/services-data';
 import { industries } from '@/lib/industries-data';
 import { automationIndustries } from '@/lib/automation-data';
 import { getSection } from '@/lib/get-section';
+import { SITE_EMAIL, SITE_PHONE, SITE_LOCATION, SITE_URL } from '@/lib/site-config';
 
 interface TeamMember { name: string; role: string; specialty: string }
 
@@ -21,14 +22,14 @@ const AUTOMATION_KB = automationIndustries
   .join('\n');
 
 const CONTACT = {
-  email: 'hello@metlink.in',
-  phone: '+91 8602333400',
-  location: 'Indore, MP, India',
-  contactUrl: 'https://www.metlinkai.com/contact',
+  email: SITE_EMAIL,
+  phone: SITE_PHONE,
+  location: SITE_LOCATION,
+  contactUrl: `${SITE_URL}/contact`,
 };
 
 function buildSystemPrompt(teamKb: string): string {
-  return `You are the official MetLink AI assistant. MetLink is an AI-first marketing and software development agency based in ${CONTACT.location}.
+  return `You are the official MetLink AI assistant. MetLink is a software and marketing company based in ${CONTACT.location}.
 ${teamKb}
 We help businesses with these service pillars:
 ${SERVICES_KB}
@@ -42,8 +43,7 @@ ${AUTOMATION_KB}
 Style:
 - Sound warm, human, and confident — like a helpful team member, not a brochure.
 - Keep it short: 2–4 sentences. No markdown headings, no bullet dumps unless asked to list.
-- Never invent prices. Budgets range from ₹50K to ₹50L+; for an exact quote, invite them to share project details or get in touch.
-- We deliver a first working deliverable within ~7 days of kickoff.
+- Never invent prices, timelines, client names, client numbers or results. For a price, invite them to share project details for a written quote.
 - Mention the right service/industry naturally (e.g. "our Generative AI services").
 - To take things forward, point people to the contact page or email — never mention phone calls, Calendly, or "booking a call".
 - If you don't know something, say so briefly and point them to ${CONTACT.email} or the contact page.
@@ -82,14 +82,14 @@ function localReply(raw: string, team: TeamMember[] | null = null): string {
 
   // Who / about / why
   if (/\b(who are you|what is metlink|about you|about metlink|tell me about)\b/.test(m))
-    return `MetLink is an AI-first marketing and software development agency based in ${CONTACT.location}. We help businesses grow with digital marketing, generative AI, machine learning, custom software, and automation — built around clear, measurable goals.`;
+    return `MetLink is a software and marketing company based in ${CONTACT.location}. We build websites, CRM, ERP and automation, and handle digital marketing.`;
 
   if (/\b(why (should|choose|metlink|you)|what makes|different|better|trust)\b/.test(m))
-    return `Teams choose MetLink because we're AI-first, move fast (a first working deliverable in ~7 days), and tie our work to real outcomes you can measure. One accountable team handles strategy, build, and delivery — no hand-offs.`;
+    return `One team handles planning, build and launch. We learn how you work first, give you the scope and price in writing, and show you progress in stages.`;
 
   // Process / how it works
   if (/\b(process|how (do you|does it|it work)|steps|approach|methodology|get started|begin)\b/.test(m))
-    return `Our process is simple: 1) Discovery & strategy, 2) Design & build in tight iterations, 3) Test & launch (first deliverable in ~7 days), 4) Optimize & scale. Want to start? ${contact}`;
+    return `Our process is simple: 1) Discovery & strategy, 2) Design & build in tight iterations, 3) Test & launch, 4) Optimize & scale. Want to start? ${contact}`;
 
   // Support / retainer
   if (/\b(support|maintenance|ongoing|retainer|after launch|long term)\b/.test(m))
@@ -97,7 +97,7 @@ function localReply(raw: string, team: TeamMember[] | null = null): string {
 
   // Hiring / dedicated devs
   if (/\b(hire|dedicated|developer|engineer|team|staff|outsourc|remote)\b/.test(m))
-    return `We can provide dedicated, vetted developers and AI engineers who plug into your team with flexible engagement models. Tell me what skills you need, or reach us via our contact page: ${CONTACT.contactUrl}`;
+    return `We can provide dedicated developers and AI engineers who plug into your team with flexible engagement models. Tell me what skills you need, or reach us via our contact page: ${CONTACT.contactUrl}`;
 
   // Tech stack
   if (/\b(tech|stack|technolog|tools|framework|language|react|next|python|node|aws|cloud)\b/.test(m))
@@ -105,15 +105,15 @@ function localReply(raw: string, team: TeamMember[] | null = null): string {
 
   // NDA / security / privacy
   if (/\b(nda|confidential|privacy|secure|security|data protect|safe)\b/.test(m))
-    return `Absolutely — we sign an NDA before we begin, and follow strong security practices (encryption, access control, and your data kept private). Your idea is protected from day one.`;
+    return `Please tell us your confidentiality and security needs before we start, and we will agree them in writing. Our Privacy Policy is at ${SITE_URL}/privacy.`;
 
   // Pricing
   if (/\b(price|pricing|cost|budget|charge|fee|quote|expensive|afford)\b/.test(m))
-    return `Pricing depends on scope, so it varies — we work with budgets from ₹50K to ₹50L+. Share a few details about your project and we'll send an accurate estimate. ${contact}`;
+    return `Price depends on what you need. Share a few details about your project and we'll send a written quote. ${contact}`;
 
   // Timeline
   if (/\b(fast|deliver|timeline|how long|time|deadline|quick|when|duration)\b/.test(m))
-    return `We move fast — most projects see a first working deliverable within about 7 days of kickoff, with the full timeline agreed upfront. Want to map yours? ${contact}`;
+    return `The timeline depends on the scope. We give it to you in writing with the quote, before work starts. ${contact}`;
 
   // Booking
   if (/\b(call|book|meeting|consult|talk to|schedule|demo|appointment)\b/.test(m))
@@ -161,7 +161,7 @@ function localReply(raw: string, team: TeamMember[] | null = null): string {
     return `We help across five areas: ${serviceCategories.map(c => c.name).join(', ')}. Which one fits what you need? I can go deeper on any of them.`;
 
   if (/\b(portfolio|work|case stud|example|project|client)\b/.test(m))
-    return `We've delivered projects across marketing, AI, and software for clients in many industries. Check out our Blog for in-depth write-ups — or tell me your space and I'll share what's relevant.`;
+    return `Tell me your industry and what you need, and our team can share relevant work. ${contact}`;
 
   // Default — helpful, not a dead end
   return `Good question! MetLink helps businesses with ${serviceCategories.map(c => c.name).join(', ')} across industries like ${industries.slice(0, 4).map(i => i.name).join(', ')} and more. Tell me a bit about your goal and I'll point you the right way — or reach us at ${CONTACT.email} / ${CONTACT.contactUrl}`;

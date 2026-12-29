@@ -15,7 +15,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 const PROCESS = [
   { step: '01', title: 'Discovery & Strategy', desc: 'We learn your goals and constraints, then define clear success metrics before any build begins.' },
   { step: '02', title: 'Design & Build', desc: 'Our specialists design and develop the solution in tight, transparent iterations.' },
-  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship — with a first working deliverable typically within about a week.' },
+  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship, in stages you can check.' },
   { step: '04', title: 'Optimize & Scale', desc: 'Post-launch we measure, optimize, and scale so results compound over time.' },
 ];
 
@@ -48,9 +48,9 @@ export default async function AutomationTopicPage({ params }: { params: Promise<
 
   const faqItems = [
     { q: `How does ${tpData.name} apply to ${indData.name.toLowerCase()}?`, a: `We tailor every solution to ${indData.name.toLowerCase()}-specific workflows and data so it fits how your business actually operates.` },
-    { q: 'How long does implementation take?', a: 'Timelines depend on scope, but most engagements deliver a first working milestone within about a week of kickoff.' },
-    { q: 'What does it cost?', a: 'Every project is scoped to your needs. We work with budgets from ₹50K to ₹50L+ — share your goals and we’ll send a tailored estimate.' },
-    { q: 'How do we get started?', a: 'Book a free strategy call or message us — we’ll align on goals and map the fastest path to results.' },
+    { q: 'How long does implementation take?', a: 'It depends on the scope. We give you the timeline in writing with the quote, before work starts.' },
+    { q: 'What does it cost?', a: 'Price depends on what you need, the number of users and the tools to connect. Share your requirement and we will send a written quote.' },
+    { q: 'How do we get started?', a: 'Send the form, call or WhatsApp us. We will ask a few questions and suggest the next step.' },
   ];
 
   const crumbs = [
@@ -97,7 +97,7 @@ export default async function AutomationTopicPage({ params }: { params: Promise<
               style={{ background: `linear-gradient(160deg, ${accent}1A, rgba(255,255,255,0.04))`, border: `1px solid ${accent}30` }}>
               <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full pointer-events-none"
                 style={{ background: `radial-gradient(circle, ${accent}33, transparent 70%)`, filter: 'blur(30px)' }} />
-              <p className="text-xs font-bold uppercase tracking-[0.2em] mb-4 relative" style={{ color: accent }}>Business Impact</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] mb-4 relative" style={{ color: accent }}>The goal</p>
               <div className="flex items-start gap-3 relative">
                 <CheckCircle className="w-7 h-7 shrink-0 mt-0.5" style={{ color: accent }} />
                 <p className="text-2xl font-bold leading-snug" style={{ color: '#FFFFFF', letterSpacing: '-0.02em' }}>{tpData.impact}</p>
