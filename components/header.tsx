@@ -161,6 +161,7 @@ export function Header() {
 
                 <MobileMegaSection title="Services" basePath="/services" groups={servicesMenu.groups}
                   openGroup={mobileGroup} setOpenGroup={setMobileGroup} onClose={() => setMobileOpen(false)} />
+                <MobileNavLink href="/software-company-indore" onClose={() => setMobileOpen(false)}>Software company in Indore</MobileNavLink>
                 <MobileMegaSection title="Industries" basePath="/industries" groups={industriesMenu.groups}
                   openGroup={mobileGroup} setOpenGroup={setMobileGroup} onClose={() => setMobileOpen(false)} />
 
@@ -243,6 +244,13 @@ export function Header() {
                         );
                       })}
                     </ul>
+                    {menu.basePath === '/services' && (
+                      <Link href="/software-company-indore" onClick={() => setActiveMenu(null)}
+                        className="block mt-3 px-3 py-2.5 text-sm hover:text-[#5FA8FF] transition-colors"
+                        style={{ color: 'rgba(255,255,255,0.7)', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                        Software company in Indore
+                      </Link>
+                    )}
                   </div>
 
                   {/* Right grid */}

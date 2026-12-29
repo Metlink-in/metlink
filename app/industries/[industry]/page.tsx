@@ -78,7 +78,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                 <Link href={`/industries/${data.slug}/${tp.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all hover:brightness-95"
                   style={{ background: `${accent}12`, border: `1px solid ${accent}30`, color: accent }}>
-                  Learn More <ArrowRight className="w-4 h-4" />
+                  {tp.name} details <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
               <div className="hidden md:block w-px" style={{ background: 'rgba(255,255,255,0.12)' }} />

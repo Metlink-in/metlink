@@ -109,9 +109,14 @@ export const defaults: Record<string, unknown> = {
       {
         heading: 'Services',
         links: [
+          { label: 'Website Development', href: '/services/software-development/website-development' },
+          { label: 'Custom CRM', href: '/services/software-development/crm-development' },
+          { label: 'Custom ERP', href: '/services/software-development/erp-development' },
+          { label: 'Tally Integration', href: '/services/automation-first/tally-integration' },
+          { label: 'WhatsApp Automation', href: '/services/automation-first/whatsapp-automation' },
+          { label: 'Business Automation', href: '/services/automation-first' },
           { label: 'Digital Marketing',  href: '/services/digital-marketing' },
           { label: 'Software Development', href: '/services/software-development' },
-          { label: 'Business Automation', href: '/services/automation-first' },
           { label: 'Generative AI',      href: '/services/generative-ai' },
           { label: 'AI and ML',          href: '/services/ai-ml' },
         ],
@@ -137,6 +142,7 @@ export const defaults: Record<string, unknown> = {
         heading: 'Company',
         links: [
           { label: 'About Us',         href: '/company' },
+          { label: 'Software Company in Indore', href: '/software-company-indore' },
           { label: 'Contact',          href: '/contact' },
           { label: 'Privacy Policy',   href: '/privacy' },
           { label: 'Terms of Service', href: '/terms' },

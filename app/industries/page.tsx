@@ -98,7 +98,7 @@ export default function IndustriesPage() {
                     <h3 className="text-base font-bold mb-2 group-hover:text-[#2B80F0] transition-colors" style={{ color: '#FFFFFF' }}>{tp.name}</h3>
                     <p className="text-xs leading-relaxed mb-4 line-clamp-2 flex-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{tp.tagline}</p>
                     <div className="flex items-center gap-1 text-xs font-bold transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                      Learn more <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      {tp.name} details <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </Link>
                 </StaggerItem>

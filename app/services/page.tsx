@@ -48,7 +48,7 @@ export default function ServicesPage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="text-base sm:text-xl max-w-3xl mx-auto mb-10" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              Comprehensive service pillars spanning digital marketing, generative AI, machine learning, data engineering, software development, IoT, and automation-first solutions.
+              Websites, custom CRM and ERP software, WhatsApp and Tally automation, digital marketing and AI development.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
@@ -65,6 +65,29 @@ export default function ServicesPage() {
               })}
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* The services asked for most often */}
+      <section className="py-14" style={{ background: '#07111F', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-8 text-center" style={{ color: '#FFFFFF' }}>Start here</h2>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {[
+              ['Website development', '/services/software-development/website-development'],
+              ['Custom CRM development', '/services/software-development/crm-development'],
+              ['Custom ERP software', '/services/software-development/erp-development'],
+              ['Tally integration', '/services/automation-first/tally-integration'],
+              ['WhatsApp automation', '/services/automation-first/whatsapp-automation'],
+              ['Business automation', '/services/automation-first'],
+              ['Digital marketing', '/services/digital-marketing'],
+              ['Software company in Indore', '/software-company-indore'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="btn-outline inline-flex items-center gap-2">{label} <ArrowRight className="w-3.5 h-3.5" /></Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -115,7 +138,7 @@ export default function ServicesPage() {
                         <h3 className="text-base font-bold mb-2 group-hover:text-[#2B80F0] transition-colors" style={{ color: '#FFFFFF' }}>{svc.name}</h3>
                         <p className="text-xs leading-relaxed mb-4 line-clamp-2 flex-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{svc.tagline}</p>
                         <div className="flex items-center gap-1 text-xs font-bold" style={{ color: accent }}>
-                          Learn more <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                          {svc.name} details <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                         </div>
                       </div>
                     </Link>

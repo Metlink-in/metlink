@@ -5,8 +5,9 @@ import { SectionBackdrop } from '@/components/section-backdrop';
 import { notFound } from 'next/navigation';
 import { Clock, ArrowRight } from 'lucide-react';
 import { getPostBySlug, blogPosts } from '@/lib/blog-data';
+import { getBlogCards } from '@/lib/blog-server';
 import { buildMetadata } from '@/lib/seo';
-import { blogSeo } from '@/lib/blog-seo';
+import { blogSeo, relatedServices } from '@/lib/blog-seo';
 import { breadcrumbSchema, articleSchema } from '@/lib/schema';
 import { parseLooseDate } from '@/lib/sitemap-utils';
 import { JsonLd } from '@/components/json-ld';
@@ -20,6 +21,13 @@ import { BlogPostModel } from '@/lib/models/BlogPost';
 // forcing dynamic rendering avoids Next trying (and failing) to statically
 // optimize a route whose data always comes from a no-store fetch at request time.
 export const dynamic = 'force-dynamic';
+
+// **bold** and [link text](/path or https://…) inside article paragraphs.
+function inline(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"]+|\/[^\s)"]*)\)/g, '<a href="$2" style="color:#5FA8FF;text-decoration:underline">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#FFFFFF;font-weight:700">$1</strong>');
+}
 
 function slugifyHeading(text: string): string {
   return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -61,9 +69,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await resolvePost(slug);
   if (!post) notFound();
 
-  const related = blogPosts.filter((p) => p.slug !== slug && p.category === post.category).slice(0, 2);
-  const fallback = blogPosts.filter((p) => p.slug !== slug).slice(0, 2);
-  const relatedPosts = related.length >= 2 ? related : fallback;
+  // Published articles, same category first.
+  const others = (await getBlogCards()).filter((p) => p.slug !== slug);
+  const relatedPosts = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 2);
+  const services = relatedServices(slug);
+  // A cover uploaded as base64 is served from a URL instead of being inlined.
+  const coverImage = post.coverImage?.startsWith('data:') ? `/api/public/blog-cover/${slug}` : post.coverImage;
 
   const paragraphs = post.content.split('\n\n');
   const publishedDate = parseLooseDate(post.date);
@@ -99,7 +110,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         path: `/blog/${slug}`,
         datePublished: publishedDate?.toISOString(),
         authorName: post.author,
-        image: post.coverImage,
+        image: coverImage,
       })} />
 
       {/* Hero */}
@@ -138,10 +149,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
 
-          {post.coverImage && (
+          {coverImage && (
             <div className="relative mt-10 rounded-3xl overflow-hidden" style={{ aspectRatio: '16 / 9', border: '1px solid rgba(255,255,255,0.07)' }}>
               <Image
-                src={post.coverImage}
+                src={coverImage}
                 alt={`Cover image for the article "${post.title}"`}
                 fill
                 priority
@@ -180,7 +191,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     {items.map((item, j) => (
                       <li key={j} className="flex items-start gap-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
                         <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#2B80F0' }} />
-                        <span dangerouslySetInnerHTML={{ __html: item.replace('- ', '').replace(/\*\*(.+?)\*\*/g, '<strong style="color:#FFFFFF;font-weight:700">$1</strong>') }} />
+                        <span dangerouslySetInnerHTML={{ __html: inline(item.replace('- ', '')) }} />
                       </li>
                     ))}
                   </ul>
@@ -189,11 +200,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               if (block.trim()) {
                 return (
                   <p key={i} className="leading-relaxed my-6 text-lg" style={{ color: 'rgba(255,255,255,0.6)' }}
-                    dangerouslySetInnerHTML={{ __html: block.replace(/\*\*(.+?)\*\*/g, '<strong style="color:#FFFFFF;font-weight:700">$1</strong>') }} />
+                    dangerouslySetInnerHTML={{ __html: inline(block) }} />
                 );
               }
               return null;
             })}
+          </div>
+
+          {/* Services that match this article */}
+          <div className="mt-14">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] mb-4" style={{ color: 'rgba(255,255,255,0.4)' }}>Related services</p>
+            <ul className="flex flex-wrap gap-3">
+              {services.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="btn-outline inline-flex items-center gap-2">{s.label} <ArrowRight className="w-3.5 h-3.5" /></Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Tags */}
@@ -220,7 +243,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <p className="font-black text-xl mb-1" style={{ color: '#FFFFFF' }}>{post.author}</p>
               <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: '#2B80F0' }}>{post.authorRole} at MetLink</p>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Expert at MetLink specializing in {post.category.toLowerCase()}. Helping businesses grow through data, technology, and creative strategy.
+                Writes about {post.category.toLowerCase()} at MetLink.
               </p>
             </div>
           </div>

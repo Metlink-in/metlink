@@ -1,3 +1,26 @@
+const link = {
+  website: { label: 'Website development', href: '/services/software-development/website-development' },
+  crm: { label: 'Custom CRM development', href: '/services/software-development/crm-development' },
+  erp: { label: 'Custom ERP software', href: '/services/software-development/erp-development' },
+  whatsapp: { label: 'WhatsApp automation', href: '/services/automation-first/whatsapp-automation' },
+  tally: { label: 'Tally integration', href: '/services/automation-first/tally-integration' },
+  automation: { label: 'Business automation services', href: '/services/automation-first' },
+  marketing: { label: 'Digital marketing', href: '/services/digital-marketing' },
+  ai: { label: 'AI development', href: '/services/ai-ml' },
+};
+
+/** Services that match an article, chosen by words in its slug. */
+export function relatedServices(slug: string) {
+  if (slug.includes('whatsapp')) return [link.whatsapp, link.crm, link.automation];
+  if (slug.includes('tally')) return [link.tally, link.whatsapp, link.erp];
+  if (slug.includes('erp')) return [link.erp, link.tally, link.automation];
+  if (slug.includes('crm') || slug.includes('zoho') || slug.includes('lead')) return [link.crm, link.whatsapp, link.automation];
+  if (slug.includes('website')) return [link.website, link.marketing, link.crm];
+  if (slug.includes('marketing')) return [link.marketing, link.website, link.whatsapp];
+  if (slug.includes('rag') || slug.includes('llm')) return [link.ai, link.automation];
+  return [link.automation, link.tally, link.whatsapp];
+}
+
 /** Shorter search titles for articles whose headline does not fit in 60 characters. */
 export const blogSeo: Record<string, { title: string; description?: string }> = {
   'roi-of-ai-automation-case-studies-2026': { title: 'AI Automation ROI: What to Measure' },

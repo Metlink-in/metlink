@@ -1,44 +1,46 @@
 # MetLink
 
-> MetLink is a full-service AI marketing & development agency — digital marketing, creative media, AI automation, and custom software that drives measurable revenue growth.
+> MetLink is a software and digital marketing company in Indore, Madhya Pradesh, India. It builds websites, custom CRM and ERP software, and WhatsApp, Tally and AI automation, and runs digital marketing for businesses.
 
-MetLink builds AI systems, marketing programs, and software products for ambitious businesses, from strategy through to production launch.
+## Contact
 
-## Services
+- Phone and WhatsApp: +91 86023 33400
+- Email: jiteshbawaskar05@gmail.com
+- Location: Indore, Madhya Pradesh, India
+- [Contact form](https://www.metlinkai.com/contact)
 
-- [Digital Marketing](https://www.metlinkai.com/services/digital-marketing): SEO, performance marketing, social media marketing, content marketing, social media optimization, video editing and graphic designing.
-- [Generative AI](https://www.metlinkai.com/services/generative-ai): custom GenAI development, GenAI integration, GenAI consulting, AI agent development, AI copilots, LLM development, and related hiring services.
-- [Artificial Intelligence & ML](https://www.metlinkai.com/services/ai-ml): AI development, AI consulting, AI deployment, enterprise AI, AI chatbots, transformer models, MLOps.
-- [Software Development](https://www.metlinkai.com/services/software-development): custom software, SaaS development, software consulting, UI/UX design, enterprise software, web application development, digital transformation.
-- [Automation First](https://www.metlinkai.com/services/automation-first): workflow automation, AI agents & assistants, RPA & process bots, CRM & sales automation, marketing automation.
+## Main services
 
-Full services index: https://www.metlinkai.com/services
+- [Website development company in Indore](https://www.metlinkai.com/services/software-development/website-development): business and ecommerce websites.
+- [Custom CRM development](https://www.metlinkai.com/services/software-development/crm-development): leads, follow-ups, quotations and sales reports.
+- [Custom ERP software](https://www.metlinkai.com/services/software-development/erp-development): stock, purchase, production, dispatch and billing.
+- [Tally integration](https://www.metlinkai.com/services/automation-first/tally-integration): TallyPrime with WhatsApp, CRM, websites and apps.
+- [WhatsApp automation](https://www.metlinkai.com/services/automation-first/whatsapp-automation): chatbots, reminders, orders and follow-ups.
+- [Business automation services](https://www.metlinkai.com/services/automation-first): workflows, reports, documents and AI assistants.
+- [Digital marketing company in Indore](https://www.metlinkai.com/services/digital-marketing): SEO, Google and Meta ads, social media.
+- [Software company in Indore](https://www.metlinkai.com/software-company-indore): an overview of what MetLink builds.
 
-## Industries
+## Other services
 
-MetLink builds industry-specific AI and software solutions for: Finance, Insurance, Manufacturing, Logistics, Hospitality, Retail, Healthcare, Consumer Electronics, and Startups.
-
-Full industries index: https://www.metlinkai.com/industries
+- [Software development](https://www.metlinkai.com/services/software-development)
+- [Generative AI](https://www.metlinkai.com/services/generative-ai)
+- [AI and ML](https://www.metlinkai.com/services/ai-ml)
+- [All services](https://www.metlinkai.com/services)
 
 ## Automation by industry
 
-Automation-first solutions tailored to: Restaurant & Cafe, Real Estate, Healthcare & Clinics, Education, E-Commerce & D2C, HR & Recruitment, and Finance & Accounting.
+- [Restaurants and cafes](https://www.metlinkai.com/automation/restaurant-cafe)
+- [Real estate](https://www.metlinkai.com/automation/real-estate)
+- [Clinics and healthcare](https://www.metlinkai.com/automation/healthcare-clinics)
+- [Schools, colleges and coaching](https://www.metlinkai.com/automation/education)
+- [Ecommerce and D2C](https://www.metlinkai.com/automation/ecommerce-d2c)
+- [HR and recruitment](https://www.metlinkai.com/automation/hr-recruitment)
+- [Finance and accounting](https://www.metlinkai.com/automation/finance-accounting)
 
-## Blog
+## Articles
 
-Articles on AI, automation, and marketing: https://www.metlinkai.com/blog
-
-- [The Real ROI of AI Automation: Data From Restaurants, Clinics & Real Estate Teams](https://www.metlinkai.com/blog/roi-of-ai-automation-case-studies-2026)
-- [How AI Agents Are Automating Lead Qualification and Follow-Up Across Industries](https://www.metlinkai.com/blog/ai-lead-qualification-follow-up-automation)
-- [RPA vs AI Agents: Which Automation Strategy Is Right for Your Business?](https://www.metlinkai.com/blog/rpa-vs-ai-agents-automation-2026)
-- [WhatsApp AI Chatbots: How Businesses Are Automating Customer Support in 2026](https://www.metlinkai.com/blog/whatsapp-ai-chatbot-customer-support)
-- [AI Workflow Automation in 2026: The Complete Guide for Growing Businesses](https://www.metlinkai.com/blog/ai-workflow-automation-guide-2026)
-- [How AI Automation Is Reshaping Business Operations in 2025](https://www.metlinkai.com/blog/ai-automation-business-2025)
-- [The 2025 Guide to Performance Marketing: Maximizing ROAS Across Every Channel](https://www.metlinkai.com/blog/performance-marketing-roas-guide)
-- [Building Production-Ready RAG Systems: What Nobody Tells You](https://www.metlinkai.com/blog/llm-rag-enterprise-guide)
+- [Blog](https://www.metlinkai.com/blog)
 
 ## Company
 
-- [About / Company](https://www.metlinkai.com/company)
-- [Contact](https://www.metlinkai.com/contact)
-- [Product](https://www.metlinkai.com/product)
+- [About MetLink](https://www.metlinkai.com/company)

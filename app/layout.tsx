@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { PublicShell } from '@/components/public-shell';
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, SITE_EMAIL, SITE_PHONE } from '@/lib/site-config';
 import { getSection } from '@/lib/get-section';
 import { organizationSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
@@ -53,8 +53,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const sameAs = Object.values(social ?? {}).filter((url) => url && url !== '#');
   const orgSchema = organizationSchema({
     sameAs,
-    email: contact?.email,
-    telephone: contact?.phone,
+    email: contact?.email || SITE_EMAIL,
+    telephone: contact?.phone || SITE_PHONE,
   });
 
   return (

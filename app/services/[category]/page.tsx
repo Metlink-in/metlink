@@ -125,7 +125,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                 <Link href={`/services/${data.slug}/${svc.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all hover:brightness-95"
                   style={{ background: `${accent}12`, border: `1px solid ${accent}30`, color: accent }}>
-                  Learn More <ArrowRight className="w-4 h-4" />
+                  {svc.name} details <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
