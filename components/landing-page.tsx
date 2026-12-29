@@ -60,10 +60,6 @@ export async function LandingPage({ content, children, childrenFirst }: {
           style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)', backgroundSize: '32px 32px', opacity: 0.45 }} />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={content.crumbs} center />
-          <p className="inline-flex items-center gap-2.5 mb-5 px-4 py-1.5 rounded-full text-xs sm:text-[13px]" style={{ background: 'rgba(43,128,240,0.10)', border: '1px solid rgba(95,168,255,0.30)', color: 'rgba(255,255,255,0.85)' }}>
-            <span aria-hidden className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#5FA8FF', boxShadow: '0 0 10px #5FA8FF' }} />
-            {content.category}
-          </p>
           <h1 className="mb-5 mx-auto max-w-4xl" style={{ color: 'rgba(255,255,255,0.95)', fontWeight: 200, fontSize: 'clamp(2rem,4.4vw,3.5rem)', lineHeight: 1.14, textWrap: 'balance' }}>{content.h1}</h1>
           <p className="text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-light" style={muted}>{content.intro}</p>
           <div className="flex flex-wrap justify-center gap-3">

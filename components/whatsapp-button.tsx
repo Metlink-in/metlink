@@ -16,7 +16,7 @@ export function WhatsAppButton({ visible = true }: { visible?: boolean }) {
       href={WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
-      className="group fixed bottom-24 right-6 z-50 flex items-center justify-center hover:scale-110 active:scale-95"
+      className="float-cta group fixed bottom-24 right-6 z-50 flex items-center justify-center hover:scale-110 active:scale-95"
       style={{
         width: 56, height: 56,
         opacity: visible ? 1 : 0,

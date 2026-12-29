@@ -55,7 +55,7 @@ export function ChatBot() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(v => !v)}
-        className="group fixed bottom-6 right-6 z-50 rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
+        className="float-cta group fixed bottom-6 right-6 z-50 rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
         style={{
           width: 56, height: 56,
           background: 'linear-gradient(145deg, #4A9BFF, #2166C9)',

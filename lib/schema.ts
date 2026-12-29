@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_CITY, SITE_REGION, SITE_EMAIL, SITE_PHONE } from './site-config';
+import { SITE_URL, SITE_NAME, SITE_ALT_NAME, SITE_CITY, SITE_REGION, SITE_EMAIL, SITE_PHONE } from './site-config';
 
 const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`);
 
@@ -15,6 +15,7 @@ export function localBusinessSchema(path: string) {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: SITE_NAME,
+    alternateName: SITE_ALT_NAME,
     url: abs(path),
     image: abs('/og-image.png'),
     telephone: SITE_PHONE,
@@ -34,6 +35,7 @@ export function organizationSchema(opts: { sameAs?: string[]; email?: string; te
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
+    alternateName: SITE_ALT_NAME,
     url: SITE_URL,
     logo: abs('/favicon-logo.png'),
     address,
@@ -49,6 +51,11 @@ export function organizationSchema(opts: { sameAs?: string[]; email?: string; te
         }
       : {}),
   };
+}
+
+/** Tells search engines what to call the site in results. */
+export function websiteSchema() {
+  return { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, alternateName: SITE_ALT_NAME, url: SITE_URL };
 }
 
 export function breadcrumbSchema(items: BreadcrumbItem[]) {

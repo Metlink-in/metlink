@@ -5,7 +5,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { PublicShell } from '@/components/public-shell';
 import { SITE_URL, SITE_EMAIL, SITE_PHONE } from '@/lib/site-config';
 import { getSection } from '@/lib/get-section';
-import { organizationSchema } from '@/lib/schema';
+import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { OG_IMAGE } from '@/lib/seo';
 import './globals.css';
@@ -61,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={dm.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <JsonLd data={orgSchema} />
+        <JsonLd data={websiteSchema()} />
         <PublicShell>{children}</PublicShell>
         <Analytics />
       </body>

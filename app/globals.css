@@ -375,3 +375,10 @@ p, li, span, a, button, input, textarea, select {
   .reveal-pending { opacity: 1; }
   .reveal-run { animation: none; }
 }
+
+/* On phones the floating WhatsApp and chat buttons would cover the homepage hero tiles,
+   so they appear once the page is scrolled. */
+.float-cta { transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.15s ease; }
+@media (max-width: 640px) {
+  html:not(.page-scrolled) body:has(.home-hero) .float-cta { opacity: 0; visibility: hidden; }
+}
