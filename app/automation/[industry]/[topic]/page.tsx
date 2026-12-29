@@ -59,7 +59,7 @@ export default async function AutomationTopicPage({ params }: { params: Promise<
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Automation First', path: '/services/automation-first' },
+    { name: 'Business Automation', path: '/services/automation-first' },
     { name: indData.name, path: `/automation/${indData.slug}` },
     { name: tpData.name, path: `/automation/${indData.slug}/${tpData.slug}` },
   ];

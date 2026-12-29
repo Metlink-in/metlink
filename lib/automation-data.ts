@@ -35,11 +35,11 @@ export const automationIndustries: Industry[] = [
     name: 'Restaurant & Cafe',
     slug: 'restaurant-cafe',
     icon: '🍽️',
-    tagline: 'From reactive operations to a proactive revenue engine',
+    tagline: 'Less manual work between orders, tables and stock',
     description:
-      'AI automation transforms restaurants from reactive operations into proactive revenue engines — reducing manual overhead, preventing food waste, and delivering personalised guest experiences that drive repeat visits.',
+      'Automate orders, table bookings, stock alerts and guest follow-up so restaurant staff spend less time on calls and re-typing.',
     topics: [
-      t('WhatsApp Ordering Bot', 'Lets customers browse the menu, place orders, and pay directly via WhatsApp. Eliminates phone-call errors, reduces wait-staff pressure, and captures orders 24/7 even when the restaurant is closed.', 'Take more orders without adding staff'),
+      t('WhatsApp Ordering Bot', 'Lets customers browse the menu, place orders, and pay directly via WhatsApp. Helps reduce phone-order mistakes and pressure on wait staff, and can take orders when the restaurant is closed.', 'Take more orders without adding staff'),
       t('QR Menu AI Assistant', 'A scannable QR code links to an intelligent digital menu that answers customer questions, highlights allergens, suggests pairings, and takes dine-in orders directly.', 'Reduces menu printing costs & speeds table turns'),
       t('Table Reservation Automation', 'Customers self-book tables via website, Google, or WhatsApp. The system confirms, sends reminders, handles cancellations, and fills gaps.', 'Fewer no-shows and better use of tables'),
       t('Review Collection Workflow', 'After each visit, an automated message invites guests to leave a review. Happy guests are routed to public platforms; unhappy ones are handled privately first.', 'Get more genuine reviews with less manual work'),
@@ -72,7 +72,7 @@ export const automationIndustries: Industry[] = [
     icon: '🏠',
     tagline: 'Reply to every property lead quickly',
     description:
-      'Real estate runs on speed. AI automation ensures no lead is missed, every buyer gets a personalised experience, and brokers spend their time closing rather than chasing.',
+      'Capture property leads from every source, ask the first questions, book site visits and remind the sales team to follow up.',
     topics: [
       t('AI Lead Qualification System', 'Instantly scores and qualifies incoming leads from all channels using AI, separating serious buyers from window shoppers.', 'Close more sales from the same leads'),
       t('Property Recommendation Chatbot', 'Engages every enquiry within seconds, asks qualifying questions, and recommends matched properties like a top sales agent.', 'Respond to leads outside working hours'),
@@ -107,7 +107,7 @@ export const automationIndustries: Industry[] = [
     icon: '🏥',
     tagline: 'Fewer missed appointments, less paperwork, better care',
     description:
-      'Clinics and hospitals lose revenue through missed appointments, manual paperwork, and slow patient communication. AI automation fixes all three — improving outcomes while freeing clinical staff to focus on care.',
+      'Automate appointment booking, patient reminders, report delivery and front-desk questions for clinics and healthcare practices.',
     topics: [
       t('Appointment Booking Automation', 'Patients book, reschedule, or cancel 24/7 via website, WhatsApp, or phone, syncing directly with the doctor calendar.', 'Take bookings without extra reception staff'),
       t('Patient Reminder System', 'Sends automated multi-channel reminders 48 hours and 2 hours before appointments.', 'Cut no-shows and refill freed slots'),
@@ -140,15 +140,15 @@ export const automationIndustries: Industry[] = [
     name: 'Education',
     slug: 'education',
     icon: '🎓',
-    tagline: 'Scale without proportional headcount growth',
+    tagline: 'Less admin for staff, clearer updates for parents',
     description:
-      'Education institutions face rising student expectations alongside shrinking admin budgets. AI automation handles the repetitive work — from admissions to alumni — so educators can focus on teaching.',
+      'Automate admission enquiries, fee reminders, parent notices and routine reports for schools, colleges and coaching institutes.',
     topics: [
       t('Student Inquiry Chatbot', 'Instantly responds to prospective-student enquiries about courses, fees, eligibility, and deadlines, capturing lead details.', 'Turn more enquiries into applications'),
       t('Admission Workflow Automation', 'Guides applicants from form submission and document upload to fee payment and offer-letter dispatch.', 'Handle more applications with the same team'),
       t('Fee Reminder System', 'Sends personalised fee reminders at configurable intervals before and after the due date.', 'Collect more fees on time'),
       t('AI Attendance Automation', 'Captures attendance via QR, biometric, or RFID, calculates totals, flags shortages, and alerts parents.', 'Record attendance with less manual work'),
-      t('Exam Scheduling Workflow', 'Generates conflict-free exam timetables and distributes hall tickets and reminders automatically.', 'Error-free exam scheduling in hours, not weeks'),
+      t('Exam Scheduling Workflow', 'Generates conflict-free exam timetables and distributes hall tickets and reminders automatically.', 'Plan exams faster, with fewer clashes'),
       t('Student Performance Dashboard', 'Live view of grades, assignment completion, attendance trends, and subject strengths for early intervention.', 'Intervene before students fall behind'),
       t('AI Assignment Evaluation', 'Assists in evaluating written assignments and MCQs with instant feedback and plagiarism flags.', 'Faster feedback, fairer assessment, less burnout'),
       t('Smart LMS Assistant', 'An AI assistant in the LMS that answers questions, suggests resources, and tracks learning progress.', 'Personalised learning support at scale'),
@@ -175,9 +175,9 @@ export const automationIndustries: Industry[] = [
     name: 'E-Commerce & D2C',
     slug: 'ecommerce-d2c',
     icon: '🛍️',
-    tagline: 'Compounding marginal gains across every touchpoint',
+    tagline: 'Less manual work after every order',
     description:
-      'E-commerce growth is won through marginal gains — recovering abandoned carts, personalising recommendations, and retaining customers. AI automation compounds these gains across every buyer touchpoint, 24 hours a day.',
+      'Automate order updates, cart reminders, returns, stock sync and accounting entries for online sellers and D2C brands.',
     topics: [
       t('Abandoned Cart Recovery Automation', 'Detects abandoned carts and triggers a personalised multi-step recovery sequence across WhatsApp, email, and SMS.', 'Recover sales from abandoned carts'),
       t('AI Product Recommendation Engine', 'Serves hyper-personalised recommendations on the site, in emails, and via WhatsApp from browse and purchase history.', 'Raise average order value'),
@@ -210,9 +210,9 @@ export const automationIndustries: Industry[] = [
     name: 'HR & Recruitment',
     slug: 'hr-recruitment',
     icon: '👥',
-    tagline: 'Free HR from admin for the human work that matters',
+    tagline: 'Less HR admin, more time for people',
     description:
-      'HR teams are buried in repetitive admin — screening CVs, scheduling interviews, chasing documents, and answering policy questions. AI automation handles all of it, freeing HR for the strategic, human work that drives culture and performance.',
+      'Automate interview scheduling, onboarding, leave requests and routine employee questions, with hiring decisions kept by people.',
     topics: [
       t('Resume Screening System', 'AI scores every application against the job description, skills, and experience, surfacing the top candidates and discarding clearly unsuitable ones.', 'Reduce screening time from days to minutes'),
       t('AI Candidate Ranking', 'Ranks candidates using contextual analysis of experience, achievements, and fit with reasoning for each.', 'Better shortlists, better hires, less bias'),
@@ -247,7 +247,7 @@ export const automationIndustries: Industry[] = [
     icon: '💰',
     tagline: 'Less finance admin and clearer numbers',
     description:
-      'Manual processes, data silos, and compliance pressure slow finance teams down. AI automation eliminates repetitive financial admin and gives leaders the real-time intelligence they need to drive growth.',
+      'Automate bill entry, payment reminders, matching and reports for finance teams, with checking and approval kept by your accountant.',
     topics: [
       t('Invoice OCR Automation', 'Extracts vendor, amount, due date, line items, and GST from scanned or PDF invoices, populating the accounting system.', 'Process more invoices with the same team'),
       t('Expense Tracking System', 'Employees photograph receipts; AI categorises, checks policy, routes for approval, and posts to the ledger.', 'See expenses sooner and spend less time on admin'),
