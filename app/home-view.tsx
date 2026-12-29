@@ -19,7 +19,7 @@ const card = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255
 const soft = { color: 'rgba(255,255,255,0.65)' };
 const headingColor = { color: 'rgba(255,255,255,0.92)' };
 
-export interface HeroCMS { badge: string; headline1: string; headline2: string; headline3: string; subheadline: string; cta1Text: string; cta1Href: string; cta2Text: string; cta2Href: string }
+export interface HeroCMS { badge: string; headline1: string; headline2: string; headline3: string; subheadline: string; cta1Text: string; cta1Href: string; cta2Text: string; cta2Href: string; stat1Value?: string; stat1Label?: string; stat2Value?: string; stat2Label?: string; stat3Value?: string; stat3Label?: string; stat4Value?: string; stat4Label?: string }
 export interface Testimonial { quote: string; name: string; title: string; metric: string; metricLabel: string; stars?: number }
 
 interface Props {
@@ -80,6 +80,10 @@ function Band({ alt, children, id }: { alt?: boolean; children: React.ReactNode;
 
 export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
   const stepIcons = [CalendarDays, FileText, Wrench, Rocket];
+  const stats = [
+    [hero.stat1Value, hero.stat1Label], [hero.stat2Value, hero.stat2Label],
+    [hero.stat3Value, hero.stat3Label], [hero.stat4Value, hero.stat4Label],
+  ].filter(([value]) => value);
 
   return (
     <div className="w-full overflow-x-hidden" style={{ background: BG }}>
@@ -112,6 +116,16 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
             </Link>
             <Link href={hero.cta2Href} className="inline-flex items-center gap-2 btn-outline">{hero.cta2Text}</Link>
           </div>
+          {stats.length > 0 && (
+            <dl className="flex flex-wrap justify-center gap-3 mt-10">
+              {stats.map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse min-w-[140px] px-6 py-3 rounded-xl" style={card}>
+                  <dt className="text-[10px] uppercase tracking-[0.15em] mt-1" style={soft}>{label}</dt>
+                  <dd className="text-xl font-bold" style={{ color: '#FFFFFF' }}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
 

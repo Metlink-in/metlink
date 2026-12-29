@@ -13,10 +13,18 @@ export const defaults: Record<string, unknown> = {
     cta1Href: '/contact',
     cta2Text: 'See our services',
     cta2Href: '/services',
+    // Owner's current figures. 100+ is the lower of the two client counts the old site showed.
+    stat1Value: '450+',
+    stat1Label: 'Projects',
+    stat2Value: '100+',
+    stat2Label: 'Clients',
   },
 
   // Company page number strip. Add only numbers you can prove. Empty = hidden.
-  stats: [],
+  stats: [
+    { value: '450+', label: 'Projects' },
+    { value: '100+', label: 'Clients' },
+  ],
 
   // Client logos shown with permission. Uploads from the admin panel also work.
   clients: [

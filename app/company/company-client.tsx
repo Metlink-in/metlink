@@ -70,7 +70,7 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
       {statsList.length > 0 && (
       <section className="relative overflow-hidden isolate" style={{ background: '#0B1628', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <SectionBackdrop behind />
-        <StaggerChildren className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <StaggerChildren className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-wrap justify-center gap-x-20 gap-y-8 text-center">
           {statsList.map(([v, l]) => (
             <StaggerItem key={l}>
               <p className="text-4xl font-black mb-1 gradient-text-cyan">{v}</p>
