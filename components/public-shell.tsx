@@ -19,11 +19,12 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const [firstPath] = useState(pathname);
   const [hasNavigated, setHasNavigated] = useState(false);
 
+  if (!hasNavigated && pathname !== firstPath) setHasNavigated(true);
+
   // Reset scroll to top on every route change.
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (pathname !== firstPath) setHasNavigated(true);
-  }, [pathname, firstPath]);
+  }, [pathname]);
 
   if (isAdmin) return <>{children}</>;
 

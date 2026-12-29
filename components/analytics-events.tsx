@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { trackLead } from '@/lib/track';
@@ -8,16 +8,14 @@ import { trackLead } from '@/lib/track';
 /** GA4 stays off until a measurement ID is set in NEXT_PUBLIC_GA_ID. */
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 const CONSENT_KEY = 'ml_analytics_consent';
+const subscribe = () => () => {};
+const savedConsent = () => localStorage.getItem(CONSENT_KEY) ?? '';
 
 export function AnalyticsEvents() {
-  // 'unknown' until read in the browser, so the server never renders the banner.
-  const [consent, setConsent] = useState<'unknown' | 'ask' | 'yes' | 'no'>('unknown');
-
-  useEffect(() => {
-    if (!GA_ID) return;
-    const saved = localStorage.getItem(CONSENT_KEY);
-    setConsent(saved === 'yes' || saved === 'no' ? saved : 'ask');
-  }, []);
+  // 'unknown' on the server, so it never renders the banner.
+  const saved = useSyncExternalStore(subscribe, savedConsent, () => null);
+  const [choice, setConsent] = useState<'yes' | 'no' | null>(null);
+  const consent = choice ?? (saved === null ? 'unknown' : saved === 'yes' || saved === 'no' ? saved : 'ask');
 
   // One listener covers every WhatsApp, phone and email link on the site.
   useEffect(() => {
