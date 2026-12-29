@@ -7,6 +7,7 @@ import { SectionBackdrop } from '@/components/section-backdrop';
 import { FadeIn } from '@/components/fade-in';
 import { AutoServiceIcon } from '@/components/tile-icon';
 import { automationIndustries as industries } from '@/lib/automation-data';
+import { SectionHeader, accentLastWord } from '@/components/section-header';
 
 interface Item { name: string; image: string }
 interface Section { name: string; items: Item[] }
@@ -89,14 +90,16 @@ export default function AutomationExplorer() {
       </section>
 
 
-      <h2 className="text-center px-4 pt-12 pb-4" style={{ color: '#FFFFFF' }}>Automations by industry</h2>
+      <div className="px-4 pt-12">
+        <SectionHeader label="By Industry" segments={accentLastWord('Automations by industry')} />
+      </div>
 
       {/* Industry sections — each industry + its automation services as tiles */}
       {industries.map((ind, i) => {
         const isOpen = !!expanded[ind.slug];
         const shown = isOpen ? ind.topics : ind.topics.slice(0, 5);
         return (
-        <section key={ind.slug} className="w-full py-14 relative overflow-hidden isolate"
+        <section key={ind.slug} className="w-full py-10 sm:py-14 relative overflow-hidden isolate"
           style={{ background: i % 2 === 0 ? '#0B1628' : '#07111F', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
           <SectionBackdrop behind />
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,9 +117,9 @@ export default function AutomationExplorer() {
 
             {/* Service tiles: image (or icon) with name below */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-              {shown.map((tp) => (
+              {shown.map((tp, n) => (
                 <Link key={tp.slug} href={`/automation/${ind.slug}/${tp.slug}`}
-                  className="group block rounded-2xl overflow-hidden h-full transition-all duration-300 hover:-translate-y-1"
+                  className={`group ${!isOpen && n === 4 ? 'hidden lg:block' : 'block'} rounded-2xl overflow-hidden h-full transition-all duration-300 hover:-translate-y-1`}
                   style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <div className="w-full flex items-center justify-center overflow-hidden relative"
                     style={{ aspectRatio: '16 / 10', background: '#0A0E14' }}>
@@ -130,7 +133,7 @@ export default function AutomationExplorer() {
                       return photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={photo} alt={tp.name} loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                          className="absolute inset-0 w-full object-cover transition-transform duration-300 group-hover:scale-105" style={{ height: '100%' }} />
                       ) : (
                         <AutoServiceIcon name={tp.name} className="w-10 h-10 text-white relative transition-transform duration-300 group-hover:scale-110" strokeWidth={1.3} />
                       );

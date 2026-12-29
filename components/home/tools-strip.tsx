@@ -51,7 +51,7 @@ export function ToolsStrip() {
         <div className="absolute inset-y-0 right-0 w-32 sm:w-48 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to left, #0B1628, transparent)' }} />
         <div style={{ overflow: 'hidden' }}>
-          <div className="flex items-center py-3 w-max [animation:scroll_55s_linear_infinite] group-hover:[animation-play-state:paused]">
+          <div className="flex items-center py-3 w-max [animation:scroll_32s_linear_infinite] group-hover:[animation-play-state:paused]">
             {[...integrations, ...integrations].map((name, i) => (
               <div key={i} aria-hidden={i >= integrations.length || undefined} className="inline-flex items-center gap-5 shrink-0 px-14">
                 <BrandIcon name={name} />

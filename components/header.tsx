@@ -42,6 +42,17 @@ export function Header() {
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [showPopup, setShowPopup] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  // The logo leaves the screen once the page is scrolled, so it never sits over the content.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    const first = requestAnimationFrame(onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { cancelAnimationFrame(first); window.removeEventListener('scroll', onScroll); };
+  }, []);
+
+  const hideLogo = scrolled && !mobileOpen;
 
   useEffect(() => () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }, []);
 
@@ -69,7 +80,13 @@ export function Header() {
             <div className="flex items-center justify-between h-[116px]" style={{ overflow: 'visible' }}>
 
               {/* Logo */}
-              <Link href="/" className="flex items-center shrink-0 group">
+              <Link href="/" className="flex items-center shrink-0 group" tabIndex={hideLogo ? -1 : undefined}
+                style={{
+                  opacity: hideLogo ? 0 : 1,
+                  transform: hideLogo ? 'translateY(-100%)' : 'none',
+                  pointerEvents: hideLogo ? 'none' : 'auto',
+                  transition: 'opacity 0.25s ease, transform 0.35s ease',
+                }}>
                 <Image
                   src="/WhatsApp_Image_2026-04-30_at_7.30.41_PM-removebg-preview.png"
                   alt="MetLink" width={138} height={110} priority

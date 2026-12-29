@@ -1,7 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, CheckCircle, Star, CalendarDays, FileText, Rocket, Wrench } from 'lucide-react';
+import { ArrowRight, Star, CalendarDays, FileText, Rocket, Wrench, Target, Users, DollarSign, Repeat } from 'lucide-react';
 import { HeroVideo } from '@/components/hero-video';
-import { RevealHeading } from '@/components/reveal-heading';
+import { CountUp } from '@/components/count-up';
+import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
+import { ServiceTabs } from '@/components/home/service-tabs';
+import { SectionHeader } from '@/components/section-header';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { FaqAccordion } from '@/components/faq-accordion';
 import { JsonLd } from '@/components/json-ld';
@@ -14,10 +17,8 @@ import { faqSchema } from '@/lib/schema';
 const BG = '#07111F';
 const BG2 = '#091421';
 const BDR = '1px solid rgba(255,255,255,0.022)';
-const AC = '#2B80F0';
 const card = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' };
 const soft = { color: 'rgba(255,255,255,0.65)' };
-const headingColor = { color: 'rgba(255,255,255,0.92)' };
 
 export interface HeroCMS { badge: string; headline1: string; headline2: string; headline3: string; subheadline: string; cta1Text: string; cta1Href: string; cta2Text: string; cta2Href: string; stat1Value?: string; stat1Label?: string; stat2Value?: string; stat2Label?: string; stat3Value?: string; stat3Label?: string; stat4Value?: string; stat4Label?: string }
 export interface Testimonial { quote: string; name: string; title: string; metric: string; metricLabel: string; stars?: number }
@@ -48,30 +49,9 @@ const faqs = [
   { q: 'Do you help after the launch?', a: 'Yes. Support terms, what is covered and what is billed separately are agreed with you in writing.' },
 ];
 
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 p-4 rounded-2xl text-sm" style={card}>
-          <CheckCircle className="w-5 h-5 shrink-0" style={{ color: AC }} />
-          <span style={{ color: '#FFFFFF' }}>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="inline-flex items-center gap-2 btn-outline">
-      {children} <ArrowRight className="w-4 h-4" />
-    </Link>
-  );
-}
-
 function Band({ alt, children, id }: { alt?: boolean; children: React.ReactNode; id?: string }) {
   return (
-    <section id={id} className="relative isolate overflow-hidden py-16 sm:py-24" style={{ background: alt ? BG2 : BG, borderTop: BDR }}>
+    <section id={id} className="relative isolate overflow-hidden py-12 sm:py-20" style={{ background: alt ? BG2 : BG, borderTop: BDR }}>
       <SectionBackdrop behind />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
@@ -80,6 +60,7 @@ function Band({ alt, children, id }: { alt?: boolean; children: React.ReactNode;
 
 export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
   const stepIcons = [CalendarDays, FileText, Wrench, Rocket];
+  const statIcons = [Target, Users, DollarSign, Repeat];
   const stats = [
     [hero.stat1Value, hero.stat1Label], [hero.stat2Value, hero.stat2Label],
     [hero.stat3Value, hero.stat3Label], [hero.stat4Value, hero.stat4Label],
@@ -89,8 +70,8 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
     <div className="w-full overflow-x-hidden" style={{ background: BG }}>
       <JsonLd data={faqSchema(faqs)} />
 
-      {/* Hero */}
-      <section className="relative flex flex-col" style={{ background: '#050B14', paddingTop: '120px' }}>
+      {/* Hero: fills the first screen on desktop, stat cards included */}
+      <section className="relative flex flex-col lg:min-h-[min(100svh,880px)]" style={{ background: '#050B14', paddingTop: '104px' }}>
         <div className="absolute inset-0 pointer-events-none z-0" style={{ overflow: 'clip', transform: 'translateZ(0)' }}>
           {/* Still image, then video on wide screens */}
           <HeroVideo />
@@ -101,142 +82,72 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
           <div className="absolute bottom-0 inset-x-0 h-48" style={{ background: 'linear-gradient(to top, #050B14 0%, transparent 100%)' }} />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center justify-center max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-24 text-center">
-          <h1 className="mb-6" style={{ fontWeight: 200, lineHeight: 1.12, letterSpacing: '-0.035em', fontSize: 'clamp(2.25rem,5.4vw,4.75rem)', textWrap: 'balance' }}>
-            <span style={{ color: 'rgba(255,255,255,0.92)', display: 'block' }}>{hero.headline1}</span>{' '}
-            <span style={{ display: 'block', paddingBottom: '0.08em', background: 'linear-gradient(135deg, #5FA8FF 0%, #2B80F0 40%, #1A6BD6 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{hero.headline2}</span>
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 text-center">
+          {hero.badge && (
+            <p className="inline-flex items-center gap-2.5 mb-5 px-4 py-1.5 rounded-full text-xs sm:text-[13px]" style={{ background: 'rgba(43,128,240,0.10)', border: '1px solid rgba(95,168,255,0.30)', color: 'rgba(255,255,255,0.85)' }}>
+              <span aria-hidden className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#5FA8FF', boxShadow: '0 0 10px #5FA8FF' }} />
+              {hero.badge}
+            </p>
+          )}
+          <h1 className="mb-5" style={{ fontWeight: 200, lineHeight: 1.12, letterSpacing: '-0.038em', fontSize: 'clamp(2.25rem,4vw,3.75rem)', textWrap: 'balance' }}>
+            <span style={{ color: 'rgba(255,255,255,0.95)', display: 'block' }}>{hero.headline1}</span>{' '}
+            <span style={{ display: 'block', paddingBottom: '0.08em', background: 'linear-gradient(135deg, #8CC2FF 0%, #2B80F0 50%, #1A6BD6 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{hero.headline2}</span>
           </h1>
-          <p className="mb-8 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: 1.75, fontWeight: 300 }}>
+          <p className="mb-7 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 'clamp(0.95rem,1.2vw,1.05rem)', lineHeight: 1.75, fontWeight: 300 }}>
             {hero.subheadline}
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link href={hero.cta1Href} className="group inline-flex items-center gap-2.5 font-medium btn-primary">
+            <Link href={hero.cta1Href} className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold hover:-translate-y-0.5"
+              style={{ background: 'linear-gradient(135deg, #2B80F0, #1A6BD6)', color: '#FFFFFF', boxShadow: '0 10px 30px rgba(43,128,240,0.35)' }}>
               {hero.cta1Text}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <Link href={hero.cta2Href} className="inline-flex items-center gap-2 btn-outline">{hero.cta2Text}</Link>
+            <Link href={hero.cta2Href} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-medium hover:-translate-y-0.5"
+              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.88)' }}>
+              {hero.cta2Text}
+            </Link>
           </div>
-          {stats.length > 0 && (
-            <dl className="flex flex-wrap justify-center gap-3 mt-10">
-              {stats.map(([value, label]) => (
-                <div key={label} className="flex flex-col-reverse min-w-[140px] px-6 py-3 rounded-xl" style={card}>
-                  <dt className="text-[10px] uppercase tracking-[0.15em] mt-1" style={soft}>{label}</dt>
-                  <dd className="text-xl font-bold" style={{ color: '#FFFFFF' }}>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
+
+        {/* Stat cards */}
+        {stats.length > 0 && (
+          <dl className="relative z-10 flex flex-wrap justify-center gap-3 pb-8 px-4">
+            {stats.map(([value, label], i) => {
+              const Icon = statIcons[i % statIcons.length];
+              return (
+                <div key={label} className="flex flex-col items-center text-center w-[160px] sm:w-[210px] px-4 py-3 rounded-xl hover:-translate-y-0.5" style={card}>
+                  <Icon className="w-3.5 h-3.5 mb-1.5" style={{ color: '#5FA8FF' }} />
+                  <dd style={{ color: 'rgba(255,255,255,0.95)', fontSize: '1.25rem', fontWeight: 700, lineHeight: 1 }}><CountUp value={value as string} /></dd>
+                  <dt className="text-[9px] uppercase tracking-[0.15em] mt-1" style={soft}>{label}</dt>
+                </div>
+              );
+            })}
+          </dl>
+        )}
       </section>
 
       <ToolsStrip />
 
       <Band id="services">
-        <RevealHeading className="mb-4" style={headingColor} segments={[{ text: 'What do you want to ' }, { text: 'fix', accent: true }, { text: '?' }]} />
-        <p className="mb-10 max-w-2xl" style={soft}>Start with the problem. Pick the one closest to yours.</p>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <SectionHeader label="Services" segments={[{ text: 'What do you want to ' }, { text: 'fix', accent: true }, { text: '?' }]} sub="Start with the problem. Pick the one closest to yours." />
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
           {problems.map((p) => (
             <li key={p.href}>
-              <Link href={p.href} className="flex flex-col justify-between gap-4 h-full p-6 rounded-2xl hover:border-[#2B80F0]" style={card}>
-                <span className="text-lg font-semibold leading-snug" style={{ color: '#FFFFFF' }}>{p.problem}</span>
+              <Link href={p.href} className="flex flex-col justify-between gap-2 h-full px-5 py-4 rounded-xl hover:border-[#2B80F0]" style={card}>
+                <span className="text-base font-semibold leading-snug" style={{ color: '#FFFFFF' }}>{p.problem}</span>
                 <span className="inline-flex items-center gap-2 text-sm" style={{ color: '#5FA8FF' }}>{p.link} <ArrowRight className="w-4 h-4" /></span>
               </Link>
             </li>
           ))}
         </ul>
-      </Band>
-
-      <Band alt>
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
-          <div>
-            <RevealHeading className="mb-5" style={headingColor} segments={[{ text: 'Website ' }, { text: 'development', accent: true }]} />
-            <p className="mb-4 leading-relaxed" style={soft}>
-              Your website should answer a buyer’s questions and make it easy to contact you. We plan the pages, write and design them for phones first, and build them to load fast and be found on Google.
-            </p>
-            <p className="mb-8 leading-relaxed" style={soft}>Selling online? We build ecommerce stores with payments, shipping and stock updates.</p>
-            <PageLink href="/services/software-development/website-development">Website development in Indore</PageLink>
-          </div>
-          <Bullets items={['Business and service websites', 'Ecommerce websites and online payments', 'Enquiry forms, WhatsApp and call buttons', 'Admin panel so your team can edit content']} />
-        </div>
-      </Band>
-
-      <Band>
-        <RevealHeading className="mb-5" style={headingColor} segments={[{ text: 'Custom CRM and ERP ' }, { text: 'software', accent: true }]} />
-        <p className="mb-10 max-w-2xl leading-relaxed" style={soft}>
-          Business software should follow the way you work. Make each entry once and let sales, store and accounts see the same numbers.
-        </p>
-        <div className="grid md:grid-cols-2 gap-5">
-          {[
-            { title: 'CRM for your sales team', desc: 'Every enquiry gets an owner and a next follow-up date. Quotations, WhatsApp messages and reports stay with the company, not in one person’s phone.', link: 'Custom CRM development', href: '/services/software-development/crm-development' },
-            { title: 'ERP for your operations', desc: 'Stock, purchase, production, dispatch and billing in one system, built module by module. It can work alongside Tally, so accounts stay where they are.', link: 'Custom ERP software', href: '/services/software-development/erp-development' },
-          ].map((x) => (
-            <div key={x.href} className="flex flex-col p-7 rounded-2xl" style={card}>
-              <h3 className="text-xl font-semibold mb-3" style={{ color: '#FFFFFF' }}>{x.title}</h3>
-              <p className="text-sm leading-relaxed mb-6 flex-1" style={soft}>{x.desc}</p>
-              <div><PageLink href={x.href}>{x.link}</PageLink></div>
-            </div>
-          ))}
-        </div>
-      </Band>
-
-      <Band alt>
-        <RevealHeading className="mb-5" style={headingColor} segments={[{ text: 'WhatsApp, Tally and AI ' }, { text: 'automation', accent: true }]} />
-        <p className="mb-10 max-w-2xl leading-relaxed" style={soft}>
-          Business automation takes the repeat work off your team: replies, reminders, reports and data entry. A person still decides the unusual cases.
-        </p>
-        <div className="grid md:grid-cols-3 gap-5">
-          {[
-            { title: 'On WhatsApp', desc: 'Reply to enquiries at once, send reminders, take orders and hand the chat to your team when needed.', link: 'WhatsApp automation', href: '/services/automation-first/whatsapp-automation' },
-            { title: 'With Tally', desc: 'Send invoices and payment reminders, and bring website or CRM orders into TallyPrime without typing them again.', link: 'Tally integration', href: '/services/automation-first/tally-integration' },
-            { title: 'With AI and workflows', desc: 'Connect your tools, read documents, sort messages and prepare daily reports.', link: 'Business automation services', href: '/services/automation-first' },
-          ].map((x) => (
-            <div key={x.href} className="flex flex-col p-7 rounded-2xl" style={card}>
-              <h3 className="text-xl font-semibold mb-3" style={{ color: '#FFFFFF' }}>{x.title}</h3>
-              <p className="text-sm leading-relaxed mb-6 flex-1" style={soft}>{x.desc}</p>
-              <div><PageLink href={x.href}>{x.link}</PageLink></div>
-            </div>
-          ))}
-        </div>
-      </Band>
-
-      <Band>
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
-          <div>
-            <RevealHeading className="mb-5" style={headingColor} segments={[{ text: 'Digital ' }, { text: 'marketing', accent: true }]} />
-            <p className="mb-8 leading-relaxed" style={soft}>
-              More of the right enquiries, and a clear view of where they came from. We work on your Google ranking, run Google and Meta ads and manage social media, then report leads and spend in plain language.
-            </p>
-            <PageLink href="/services/digital-marketing">Digital marketing company in Indore</PageLink>
-          </div>
-          <Bullets items={['SEO and Google Business Profile', 'Google and Meta ads', 'Social media content and video', 'Tracking for forms, calls and WhatsApp']} />
-        </div>
-      </Band>
-
-      <Band alt id="process">
-        <div className="text-center mb-14">
-          <RevealHeading style={headingColor} segments={[{ text: 'How a project ' }, { text: 'runs', accent: true }]} />
-        </div>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-          {steps.map((step, i) => {
-            const Icon = stepIcons[i % stepIcons.length];
-            return (
-              <li key={step.title}>
-                <div className="flex items-center justify-center mb-6" style={{ width: 64, height: 64, borderRadius: 14, background: 'rgba(43,128,240,0.10)', border: '1px solid rgba(43,128,240,0.40)' }}>
-                  <Icon className="w-7 h-7" strokeWidth={1.6} style={{ color: '#5FA8FF' }} />
-                </div>
-                <h3 className="mb-3" style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '1.15rem' }}>{i + 1}. {step.title}</h3>
-                <p style={{ ...soft, fontSize: '0.95rem', lineHeight: 1.75 }}>{step.desc}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <ServiceTabs />
       </Band>
 
       <ClientLogos clients={clients} />
 
       {testimonials.length > 0 && (
-        <Band alt>
-          <p className="label-overline text-center mb-10">What our clients say</p>
+        <Band>
+          <SectionHeader label="Success Stories" segments={[{ text: 'What our clients ' }, { text: 'say', accent: true }]} />
           <div className="grid md:grid-cols-3 gap-5">
             {testimonials.map((t, i) => (
               <figure key={i} className="flex flex-col p-8 rounded-2xl" style={card}>
@@ -255,19 +166,38 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
         </Band>
       )}
 
+      <section id="process" className="relative overflow-hidden py-12 sm:py-20" style={{ background: BG2, borderTop: BDR, borderBottom: BDR }}>
+        <SectionBackdrop tint="#10B981" tint2="#2B80F0" />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader label="How It Works" segments={[{ text: 'How a project ' }, { text: 'runs', accent: true }]} sub="A simple four-step path from first hello to launch." />
+          <StaggerChildren className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+            {steps.map((step, i) => {
+              const Icon = stepIcons[i % stepIcons.length];
+              return (
+                <StaggerItem key={step.title}>
+                  <div className="flex items-center justify-center mb-6" style={{ width: 64, height: 64, borderRadius: 14, background: 'rgba(43,128,240,0.10)', border: '1px solid rgba(43,128,240,0.40)' }}>
+                    <Icon className="w-7 h-7" strokeWidth={1.6} style={{ color: '#5FA8FF' }} />
+                  </div>
+                  <h3 className="mb-3" style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '1.15rem' }}>{i + 1}. {step.title}</h3>
+                  <p style={{ ...soft, fontSize: '0.95rem', lineHeight: 1.75 }}>{step.desc}</p>
+                </StaggerItem>
+              );
+            })}
+          </StaggerChildren>
+        </div>
+      </section>
+
       <TechStack />
       <WhyUs items={whyUs} />
 
       {/* Questions */}
-      <section className="relative overflow-hidden py-16 sm:py-24" style={{ background: BG, borderTop: BDR }}>
+      <section className="relative overflow-hidden py-12 sm:py-20" style={{ background: BG, borderTop: BDR }}>
         <SectionBackdrop />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <RevealHeading style={headingColor} segments={[{ text: 'Common ' }, { text: 'questions', accent: true }]} />
-          </div>
-          <div className="mb-10">
+          <SectionHeader label="FAQ" segments={[{ text: 'Common ' }, { text: 'questions', accent: true }]} sub="Straight answers before you contact us." />
+          <FadeIn className="mb-10">
             <FaqAccordion items={faqs} />
-          </div>
+          </FadeIn>
           <p className="text-center mb-8" style={soft}>
             Looking for a <Link href="/software-company-indore" className="underline" style={{ color: '#5FA8FF' }}>software company in Indore</Link>? Call, WhatsApp or send us your requirement.
           </p>
