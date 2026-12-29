@@ -46,7 +46,11 @@ export function Header() {
 
   // The logo leaves the screen once the page is scrolled, so it never sits over the content.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      // Lets the stylesheet bring back the floating buttons once the page moves.
+      document.documentElement.classList.toggle('page-scrolled', window.scrollY > 40);
+    };
     const first = requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { cancelAnimationFrame(first); window.removeEventListener('scroll', onScroll); };

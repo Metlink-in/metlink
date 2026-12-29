@@ -112,7 +112,7 @@ export const defaults: Record<string, unknown> = {
 
   footer: {
     tagline: 'Websites, CRM, ERP, automation and digital marketing. Based in Indore.',
-    copyright: 'MetLink. All rights reserved.',
+    copyright: 'MetLink (MetlinkAI). All rights reserved.',
     columns: [
       {
         heading: 'Services',

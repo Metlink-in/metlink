@@ -5,6 +5,8 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.metlinkai.com').replace(/\/+$/, '');
 
 export const SITE_NAME = 'MetLink';
+/** The second name people search for. Told to search engines and shown in the footer. */
+export const SITE_ALT_NAME = 'MetlinkAI';
 
 // Contact details. Page text, legal pages, forms, emails and structured data
 // all read from here so they stay identical everywhere.

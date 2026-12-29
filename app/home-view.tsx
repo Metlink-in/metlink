@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Star, CalendarDays, FileText, Rocket, Wrench, Target, Users, DollarSign, Repeat } from 'lucide-react';
+import { ArrowRight, Star, CalendarDays, FileText, Rocket, Wrench, Target, Users, DollarSign, Repeat, Globe, Boxes, Receipt, MessageCircle, Megaphone } from 'lucide-react';
 import { HeroVideo } from '@/components/hero-video';
 import { CountUp } from '@/components/count-up';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
@@ -40,6 +40,15 @@ const problems = [
   { problem: 'Marketing spend is not bringing enough leads', link: 'Digital marketing', href: '/services/digital-marketing' },
 ];
 
+const heroTiles = [
+  { title: 'Websites', sub: 'Business & online stores', href: '/services/software-development/website-development', Icon: Globe },
+  { title: 'CRM', sub: 'Leads & follow-ups', href: '/services/software-development/crm-development', Icon: Users },
+  { title: 'ERP', sub: 'Stock, purchase & billing', href: '/services/software-development/erp-development', Icon: Boxes },
+  { title: 'Tally', sub: 'No double data entry', href: '/services/automation-first/tally-integration', Icon: Receipt },
+  { title: 'WhatsApp', sub: 'Replies & reminders', href: '/services/automation-first/whatsapp-automation', Icon: MessageCircle },
+  { title: 'Marketing', sub: 'SEO, ads & social', href: '/services/digital-marketing', Icon: Megaphone },
+];
+
 const faqs = [
   { q: 'What does MetLink do?', a: 'We are a software and marketing company in Indore. We build websites, custom CRM and ERP software, WhatsApp, Tally and AI automation, and run digital marketing.' },
   { q: 'How much will my project cost?', a: 'It depends on what you need, how many people will use it and which tools it must connect to. We send a written quote with the scope before any work starts.' },
@@ -71,7 +80,7 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* Hero: fills the first screen on desktop, stat cards included */}
-      <section className="relative flex flex-col lg:min-h-[min(100svh,880px)]" style={{ background: '#050B14', paddingTop: '104px' }}>
+      <section className="home-hero relative flex flex-col lg:min-h-[min(100svh,880px)]" style={{ background: '#050B14', paddingTop: '104px' }}>
         <div className="absolute inset-0 pointer-events-none z-0" style={{ overflow: 'clip', transform: 'translateZ(0)' }}>
           {/* Still image, then video on wide screens */}
           <HeroVideo />
@@ -82,47 +91,57 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
           <div className="absolute bottom-0 inset-x-0 h-48" style={{ background: 'linear-gradient(to top, #050B14 0%, transparent 100%)' }} />
         </div>
 
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 text-center">
-          {hero.badge && (
-            <p className="inline-flex items-center gap-2.5 mb-5 px-4 py-1.5 rounded-full text-xs sm:text-[13px]" style={{ background: 'rgba(43,128,240,0.10)', border: '1px solid rgba(95,168,255,0.30)', color: 'rgba(255,255,255,0.85)' }}>
-              <span aria-hidden className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#5FA8FF', boxShadow: '0 0 10px #5FA8FF' }} />
-              {hero.badge}
-            </p>
-          )}
-          <h1 className="mb-5" style={{ fontWeight: 200, lineHeight: 1.12, letterSpacing: '-0.038em', fontSize: 'clamp(2.25rem,4vw,3.75rem)', textWrap: 'balance' }}>
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 text-center">
+          <h1 className="mb-4" style={{ fontWeight: 200, lineHeight: 1.12, letterSpacing: '-0.038em', fontSize: 'clamp(2.1rem,3.9vw,3.6rem)', textWrap: 'balance' }}>
             <span style={{ color: 'rgba(255,255,255,0.95)', display: 'block' }}>{hero.headline1}</span>{' '}
             <span style={{ display: 'block', paddingBottom: '0.08em', background: 'linear-gradient(135deg, #8CC2FF 0%, #2B80F0 50%, #1A6BD6 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{hero.headline2}</span>
           </h1>
-          <p className="mb-7 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 'clamp(0.95rem,1.2vw,1.05rem)', lineHeight: 1.75, fontWeight: 300 }}>
+          <p className="mb-6 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 'clamp(0.95rem,1.2vw,1.05rem)', lineHeight: 1.7, fontWeight: 300 }}>
             {hero.subheadline}
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link href={hero.cta1Href} className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold hover:-translate-y-0.5"
+            <Link href={hero.cta1Href} className="group inline-flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold hover:-translate-y-0.5"
               style={{ background: 'linear-gradient(135deg, #2B80F0, #1A6BD6)', color: '#FFFFFF', boxShadow: '0 10px 30px rgba(43,128,240,0.35)' }}>
               {hero.cta1Text}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <Link href={hero.cta2Href} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-medium hover:-translate-y-0.5"
+            <Link href={hero.cta2Href} className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-medium hover:-translate-y-0.5"
               style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.88)' }}>
               {hero.cta2Text}
             </Link>
           </div>
         </div>
 
+        {/* Service tiles */}
+        <ul className="relative z-10 grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {heroTiles.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="group flex flex-col items-center text-center h-full px-2 py-3 rounded-xl hover:-translate-y-0.5 hover:border-[#2B80F0]"
+                style={{ background: 'rgba(255,255,255,0.045)', border: '1px solid rgba(255,255,255,0.09)' }}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5" style={{ background: 'rgba(43,128,240,0.12)', border: '1px solid rgba(43,128,240,0.35)' }}>
+                  <t.Icon className="w-4 h-4" style={{ color: '#5FA8FF' }} />
+                </span>
+                <span className="text-[13px] sm:text-sm font-semibold leading-tight" style={{ color: '#FFFFFF' }}>{t.title}</span>
+                <span className="hidden sm:block text-[11px] leading-snug mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>{t.sub}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
         {/* Stat cards */}
         {stats.length > 0 && (
-          <dl className="relative z-10 flex flex-wrap justify-center gap-3 pb-8 px-4">
+          <ul className="relative z-10 flex flex-wrap justify-center gap-2 sm:gap-3 pt-3 pb-6 px-4">
             {stats.map(([value, label], i) => {
               const Icon = statIcons[i % statIcons.length];
               return (
-                <div key={label} className="flex flex-col items-center text-center w-[160px] sm:w-[210px] px-4 py-3 rounded-xl hover:-translate-y-0.5" style={card}>
-                  <Icon className="w-3.5 h-3.5 mb-1.5" style={{ color: '#5FA8FF' }} />
-                  <dd style={{ color: 'rgba(255,255,255,0.95)', fontSize: '1.25rem', fontWeight: 700, lineHeight: 1 }}><CountUp value={value as string} /></dd>
-                  <dt className="text-[9px] uppercase tracking-[0.15em] mt-1" style={soft}>{label}</dt>
-                </div>
+                <li key={label} className="flex items-center justify-center gap-2.5 min-w-[150px] sm:min-w-[210px] px-4 py-2.5 rounded-xl" style={card}>
+                  <Icon className="w-4 h-4 shrink-0" style={{ color: '#5FA8FF' }} />
+                  <span style={{ color: 'rgba(255,255,255,0.95)', fontSize: '1.15rem', fontWeight: 700, lineHeight: 1 }}><CountUp value={value as string} /></span>
+                  <span className="text-[10px] uppercase tracking-[0.15em]" style={soft}>{label}</span>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         )}
       </section>
 

@@ -7,15 +7,27 @@ import { FadeIn } from '@/components/fade-in';
 
 export interface ClientLogo { name: string; industry: string; color: string; logo?: string }
 
+/**
+ * Gives every logo about the same visual area, so a wide wordmark and a square
+ * mark both look medium sized. Uploaded logos of any shape work too.
+ */
+function fitLogo(img: HTMLImageElement | null) {
+  if (!img?.complete || !img.naturalWidth) return;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const width = Math.min(150, Math.min(60, Math.sqrt(5200 / ratio)) * ratio);
+  img.style.width = `calc(${Math.round(width)}px * var(--logo-scale))`;
+}
+
 function ClientCard({ c, hidden }: { c: ClientLogo; hidden?: boolean }) {
   return (
     <div className="flex flex-col items-center justify-center shrink-0 gap-3" aria-hidden={hidden || undefined}>
       {c.logo ? (
-        <div className="flex items-center justify-center" style={{ height: 88, width: 180 }}>
-          <Image src={c.logo} alt={c.name ? `${c.name} logo` : 'Client logo'} width={180} height={88} sizes="180px" loading="lazy"
+        <div className="flex items-center justify-center h-16 sm:h-[72px] w-[144px] sm:w-[170px] [--logo-scale:0.92] sm:[--logo-scale:1]">
+          <Image src={c.logo} alt={c.name ? `${c.name} logo` : 'Client logo'} width={180} height={88} sizes="180px" loading="eager" fetchPriority="low"
+            ref={fitLogo} onLoad={(e) => fitLogo(e.currentTarget)}
             className="opacity-90 transition hover:opacity-100 hover:scale-105"
-            // Inline, because the global "img { height: auto }" rule overrides height classes.
-            style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(1.15) contrast(1.05)' }} />
+            // Width only: the global "img { height: auto }" rule keeps the shape, so nothing is cropped.
+            style={{ width: 'auto', maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'brightness(1.15) contrast(1.05)' }} />
         </div>
       ) : (
         c.name && <p className="font-black text-lg tracking-wide whitespace-nowrap" style={{ color: 'rgba(255,255,255,0.6)' }}>{c.name}</p>
