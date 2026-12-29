@@ -109,6 +109,11 @@ const ICONS: Record<string, LucideIcon> = {
   'mlops-consulting-services': Package,
 
   // ── Software Development ──
+  'website-development': Globe,
+  'crm-development': Users,
+  'erp-development': Factory,
+  'tally-integration': Plug,
+  'whatsapp-automation': MessageCircle,
   'custom-software-development': Code2,
   'saas-development': Cloud,
   'software-consulting': Compass,

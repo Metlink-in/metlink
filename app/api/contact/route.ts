@@ -10,6 +10,7 @@ const SOURCE_LABELS: Record<string, string> = {
   proposal:   'Get Proposal (Header)',
   newsletter: 'Blog Newsletter',
   footer:     'Footer Newsletter',
+  'service-page': 'Service Page',
 };
 
 function esc(s: string) {
@@ -103,7 +104,7 @@ function subscribeConfirmHtml(email: string) {
     <p style="margin:0 0 20px;font-size:14px;color:#4B5563;line-height:1.6">
       Thanks for subscribing with <strong>${esc(email)}</strong>. We&#39;ll send you our best articles on AI, marketing, and software, roughly once a month, straight to this inbox.
     </p>
-    <a href="https://metlinkai.com/blog" style="display:inline-block;padding:12px 28px;background:#2B80F0;color:#fff;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none">
+    <a href="${SITE_URL}/blog" style="display:inline-block;padding:12px 28px;background:#2B80F0;color:#fff;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none">
       Read the Blog →
     </a>
   </div>

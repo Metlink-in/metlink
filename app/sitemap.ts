@@ -22,6 +22,7 @@ async function routeEntries(): Promise<Entry[]> {
   const staticPages: { path: string; file: string; priority: number }[] = [
     { path: '/', file: 'app/page.tsx', priority: 1.0 },
     { path: '/services', file: 'app/services/page.tsx', priority: 0.9 },
+    { path: '/software-company-indore', file: 'lib/landing-data.ts', priority: 0.8 },
     { path: '/industries', file: 'app/industries/page.tsx', priority: 0.9 },
     { path: '/blog', file: 'app/blog/page.tsx', priority: 0.8 },
     { path: '/company', file: 'app/company/page.tsx', priority: 0.6 },

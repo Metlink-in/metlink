@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getSection } from '@/lib/get-section';
-import HomeClient, { HeroCMS } from './home-client';
+import { HomeView, type HeroCMS } from './home-view';
 import { buildMetadata } from '@/lib/seo';
 import { defaults } from '@/lib/default-data';
 import { withLogoUrls } from '@/lib/client-logos';
@@ -11,10 +11,7 @@ const defaultTestimonials = defaults.testimonials as { quote: string; name: stri
 const defaultWhyUs = defaults.whyus as { title: string; desc: string }[];
 const defaultSteps = defaults.process as { num: string; title: string; desc: string }[];
 
-// Regenerated in the background at most once per minute instead of on every
-// single request — CMS edits still show up within ~60s, but most visitors
-// get an instantly-served cached page instead of waiting on a live DB round
-// trip for every navigation (this was the direct cause of "Home feels slow").
+// Served from cache and rebuilt at most once a day. Admin saves revalidate it sooner.
 export const revalidate = 86400;
 
 export function generateMetadata(): Metadata {
@@ -40,13 +37,12 @@ export default async function Page() {
     .map((w, i) => ({ ...defaultWhyUs[i % defaultWhyUs.length], ...w })) as typeof defaultWhyUs;
 
   return (
-    <HomeClient
-      cmsHero={hero ?? defaultHero}
-      cmsClients={withLogoUrls(Array.isArray(clientsData) && clientsData.length ? clientsData : defaultClients)}
-      cmsTestimonials={Array.isArray(testimonialsData) ? testimonialsData : defaultTestimonials}
-      cmsWhyUs={whyUsMerged}
-      cmsSteps={Array.isArray(processData) && processData.length ? processData : defaultSteps}
-      testimonialsVisible={sectionVisibility?.testimonials !== false}
+    <HomeView
+      hero={hero ?? defaultHero}
+      clients={withLogoUrls(Array.isArray(clientsData) && clientsData.length ? clientsData : defaultClients)}
+      testimonials={sectionVisibility?.testimonials === false ? [] : Array.isArray(testimonialsData) ? testimonialsData : defaultTestimonials}
+      whyUs={whyUsMerged}
+      steps={Array.isArray(processData) && processData.length ? processData : defaultSteps}
     />
   );
 }

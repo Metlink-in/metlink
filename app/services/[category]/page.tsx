@@ -10,6 +10,8 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { LandingPage } from '@/components/landing-page';
+import { landingPages } from '@/lib/landing-data';
 
 const catColors: Record<string, string> = {
   'digital-marketing':    '#2B80F0',
@@ -19,6 +21,7 @@ const catColors: Record<string, string> = {
 };
 
 export const dynamic = 'force-static';
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return serviceCategories.map((c) => ({ category: c.slug }));
@@ -28,6 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const data = getCategoryBySlug(category);
   if (!data) return {};
+
+  const landing = landingPages[`/services/${category}`];
+  if (landing) return buildMetadata({ path: landing.path, title: landing.metaTitle, description: landing.metaDescription });
 
   return buildMetadata({
     path: `/services/${category}`,
@@ -40,6 +46,32 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const data = getCategoryBySlug(category);
   if (!data) notFound();
+
+  const landing = landingPages[`/services/${category}`];
+  if (landing) {
+    return (
+      <LandingPage content={landing}>
+        <section className="py-14 sm:py-20 relative overflow-hidden isolate" style={{ background: '#07111F', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <SectionBackdrop behind />
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-8" style={{ color: '#FFFFFF' }}>All {data.name.toLowerCase()} services</h2>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {data.services.map((svc) => (
+                <li key={svc.slug}>
+                  <Link href={`/services/${data.slug}/${svc.slug}`} className="block h-full p-5 rounded-2xl hover:border-[#2B80F0]"
+                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <TileIcon slug={svc.slug} className="w-6 h-6 mb-3 text-white/80" strokeWidth={1.3} />
+                    <h3 className="text-base font-bold mb-1.5" style={{ color: '#FFFFFF' }}>{svc.name}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>{svc.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </LandingPage>
+    );
+  }
 
   const accent = catColors[data.slug] || '#2B80F0';
 

@@ -11,6 +11,8 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { LandingPage } from '@/components/landing-page';
+import { landingPages } from '@/lib/landing-data';
 
 const PROCESS = [
   { step: '01', title: 'Discovery & Strategy', desc: 'We learn your goals, audit what exists, and define clear success metrics before any build begins.' },
@@ -27,6 +29,8 @@ const catColors: Record<string, string> = {
 };
 
 export const dynamic = 'force-static';
+// Picks up newly published related articles.
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return getAllServiceSlugs();
@@ -37,6 +41,10 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const svcData = getServiceBySlug(category, service);
   const catData = getCategoryBySlug(category);
   if (!svcData || !catData) return {};
+
+  const path = `/services/${category}/${service}`;
+  const landing = landingPages[path];
+  if (landing) return buildMetadata({ path, title: landing.metaTitle, description: landing.metaDescription });
 
   return buildMetadata({
     path: `/services/${category}/${service}`,
@@ -51,6 +59,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const catData = getCategoryBySlug(category);
 
   if (!svcData || !catData) notFound();
+
+  // The main service pages have their own written content.
+  const landing = landingPages[`/services/${category}/${service}`];
+  if (landing) return <LandingPage content={landing} />;
 
   const accent = catColors[catData.slug] || '#2B80F0';
 

@@ -190,6 +190,18 @@ const _serviceCategories: ServiceCategory[] = [
     description:
       'End-to-end custom software engineering, from SaaS products and web applications to enterprise platforms, built to your exact processes and designed to scale as your business grows.',
     services: [
+      s('Website Development', 'website-development', '🌐', 'Websites that bring enquiries.',
+        'Business and ecommerce websites that load fast on phones, are ready for Google and make it easy to contact you.',
+        'A clear, fast website helps buyers understand what you sell and get in touch.',
+        ['Page planning & content', 'Mobile-first design', 'Ecommerce & payments', 'SEO basics & Search Console', 'Lead forms & WhatsApp', 'Admin panel for edits']),
+      s('Custom CRM Development', 'crm-development', '📇', 'Every lead has a next step.',
+        'A CRM built around your sales steps, with follow-ups, WhatsApp, quotations and reports in one place.',
+        'Fewer enquiries are forgotten when each one has an owner and a follow-up date.',
+        ['Lead capture from all sources', 'Your own sales stages', 'Follow-up reminders', 'Quotations', 'Roles & permissions', 'Sales reports']),
+      s('Custom ERP Software Development', 'erp-development', '🏭', 'One system for stock to billing.',
+        'ERP software for manufacturers, traders and service firms covering stock, purchase, production, dispatch and billing.',
+        'Entering data once means sales, store and accounts see the same numbers.',
+        ['Inventory', 'Purchase', 'Sales & dispatch', 'Production', 'Billing & Tally link', 'Owner dashboard']),
       s('Custom Software Development', 'custom-software-development', '🧩', 'Software Built Around You.',
         'Tailored software solutions engineered around your exact processes and goals, from initial discovery through deployment and long-term support.',
         'Software built around your exact processes removes the manual workarounds that slow teams down, increasing throughput and output without the cost of adding headcount.',
@@ -228,6 +240,14 @@ const _serviceCategories: ServiceCategory[] = [
     description:
       'Automation-first solutions that connect your tools, remove manual busywork, and let intelligent workflows, RPA bots, and AI agents run core operations around the clock.',
     services: [
+      s('Tally Integration', 'tally-integration', '🔗', 'Stop typing the same data twice.',
+        'Connect TallyPrime to WhatsApp, your website, CRM or ERP, so invoices, orders and dues move on their own.',
+        'Less re-typing means fewer mistakes and quicker follow-up on payments.',
+        ['Invoices on WhatsApp & email', 'Payment reminders', 'Website & CRM orders into Tally', 'Stock & rates to sales', 'Management reports', 'Transfer error log']),
+      s('WhatsApp Automation', 'whatsapp-automation', '💬', 'Reply, remind and follow up.',
+        'WhatsApp chatbots, reminders and order flows on the official WhatsApp Business Platform, with hand-over to your team.',
+        'Customers get a quick first reply and your team spends less time on routine messages.',
+        ['Instant first reply', 'WhatsApp chatbot', 'Hand-over to a person', 'Reminders & updates', 'Orders & bookings', 'CRM records']),
       s('Workflow Automation', 'workflow-automation', '🔄', 'Connect Everything. Automate Anything.',
         'Automated workflows built with tools like Zapier, Make, and n8n that connect your apps, sync your data, and remove the repetitive manual steps between them.',
         'Automating the manual steps between your tools frees up hours of staff time every week, directly cutting operating costs while reducing the costly errors that come with manual handoffs.',
