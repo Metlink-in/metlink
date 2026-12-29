@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { FadeIn } from '@/components/fade-in';
+import { RevealHeading } from '@/components/reveal-heading';
 import { SectionBackdrop } from '@/components/section-backdrop';
 
 const techStack = [
@@ -130,10 +131,16 @@ export function TechStack() {
   };
 
   return (
-    <section id="stack" className="relative overflow-hidden py-20 sm:py-28" style={{ background: '#07111F' }}>
+    <section id="stack" className="relative overflow-hidden py-12 sm:py-20" style={{ background: '#07111F' }}>
       <SectionBackdrop tint="#06B6D4" tint2="#8B5CF6" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="label-overline text-center mb-10" style={{ color: AC, letterSpacing: '0.28em' }}>Technology we use</p>
+        <FadeIn className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 mb-5">
+            <span aria-hidden style={{ color: AC, fontSize: 14 }}>✦</span>
+            <p className="label-overline" style={{ color: AC, letterSpacing: '0.28em' }}>Our Tech Stack</p>
+          </div>
+          <RevealHeading style={{ color: 'rgba(255,255,255,0.92)' }} segments={[{ text: 'Tech Capabilities Powering\nDigital Transformation' }]} />
+        </FadeIn>
 
           {/* Card */}
           <FadeIn>

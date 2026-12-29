@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function CountUp({ value, duration = 1600 }: { value: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState('0');
   const done = useRef(false);
 
   // Parse "$5M+" -> prefix "$", number 5, suffix "M+"
@@ -16,6 +15,8 @@ export function CountUp({ value, duration = 1600 }: { value: string; duration?: 
   const prefix = match?.[1] ?? '';
   const numStr = match?.[2] ?? '';
   const suffix = match?.[3] ?? '';
+  // Starts at the real number, so the HTML never says 0.
+  const [display, setDisplay] = useState(numStr);
   const target = parseFloat(numStr.replace(/,/g, '')) || 0;
   const decimals = numStr.includes('.') ? (numStr.split('.')[1]?.length ?? 0) : 0;
 
