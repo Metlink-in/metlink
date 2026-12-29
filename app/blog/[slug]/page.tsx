@@ -76,7 +76,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // A cover uploaded as base64 is served from a URL instead of being inlined.
   const coverImage = post.coverImage?.startsWith('data:') ? `/api/public/blog-cover/${slug}` : post.coverImage;
 
-  const paragraphs = post.content.split('\n\n');
+  // A list written straight after a sentence, with no blank line, is still a list.
+  const paragraphs = post.content.split('\n\n').flatMap((block: string) => {
+    const lines = block.split('\n');
+    const first = lines.findIndex((l) => l.startsWith('- '));
+    return first > 0 ? [lines.slice(0, first).join('\n'), lines.slice(first).join('\n')] : [block];
+  });
   const publishedDate = parseLooseDate(post.date);
 
   // Build heading IDs once so the TOC links and the rendered <h2>/<h3> anchors always match.
