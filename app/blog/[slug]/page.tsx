@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     path: `/blog/${slug}`,
     title: seo?.title ?? post.title,
-    description: seo?.description ?? [post.excerpt, `An article on ${post.category} from MetLink.`],
+    description: seo?.description ?? [post.excerpt, `Read “${post.title}” on the MetLink blog.`],
     ogType: 'article',
   });
 }

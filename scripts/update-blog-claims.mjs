@@ -32,7 +32,15 @@ const UPDATES = {
   },
   'llm-rag-enterprise-guide': {
     excerpt: 'RAG sounds simple in tutorials, but building it for business use is a different challenge. Here are lessons on making it ready for production.',
-    lines: [],
+    lines: [
+      ['RAG systems are powerful', 'RAG systems are powerful, but the jump from a proof of concept to a production system that business users trust is large. Here is what to plan for.'],
+      ['A 97%-accurate', 'An accurate system that answers slowly will still be abandoned. Optimise with async retrieval, response streaming and pre-computed embeddings.'],
+    ],
+  },
+  'rpa-vs-ai-agents-automation-2026': {
+    lines: [
+      ['"Should we use RPA or AI agents?"', '"Should we use RPA or AI agents?" is a common question for businesses planning automation. Most need both, but for different jobs. Here is how to tell which is right for each process.'],
+    ],
   },
   'performance-marketing-roas-guide': {
     excerpt: 'Meta, Google, LinkedIn and TikTok each have their own bidding logic. Here is a framework for planning and measuring return on ad spend across paid channels.',
