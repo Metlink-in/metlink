@@ -1,76 +1,49 @@
 import type { Metadata } from 'next';
 import { SITE_URL, SITE_NAME } from './site-config';
 
-const SUFFIX = ` | ${SITE_NAME}`; // ' | MetLink'
+const SUFFIX = ` | ${SITE_NAME}`;
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+export const OG_IMAGE = { url: '/og-image.png', width: 1200, height: 630, alt: 'MetLink: websites, CRM, ERP and automation, Indore' };
 
 interface SeoInput {
   /** Route path, no domain, no trailing slash — e.g. '/services/digital-marketing/seo'. */
   path: string;
+  /** The page name. " | MetLink" is added when the result fits in 60 characters. */
+  title: string;
   /**
-   * Ordered real-copy fragments to build the title from (most important first —
-   * e.g. the item's own name, then its category, then its tagline). Fragments are
-   * joined with ' | ' until the 50–60 char band (incl. the ' | MetLink' suffix) is
-   * filled; the last fragment used is trimmed at a word boundary if it would overflow.
-   * A single already-complete string also works.
-   */
-  title: string | string[];
-  /**
-   * Ordered real-copy fragments to build the description from (e.g. tagline, then
-   * the full description, then extra real context). Joined with a space until the
-   * 140–155 char band is filled, trimming the last fragment at a word boundary.
+   * One or more complete sentences, most important first. Whole sentences are
+   * added while they fit in 160 characters; nothing is ever cut mid-sentence.
    */
   description: string | string[];
   ogType?: 'website' | 'article';
 }
 
-/**
- * Greedily joins ordered real-copy fragments with `sep`, filling towards `max` (never
- * exceeding it), trimming the final included fragment at a word boundary if needed.
- * Put fragments that read fine when cut mid-sentence (full taglines/descriptions) last,
- * and short connective clauses (e.g. "Part of MetLink's X services.") earlier — a short
- * clause cut mid-phrase reads as broken, so callers should order fragments accordingly
- * rather than relying on this function to detect it.
- */
-function composeText(parts: string[], sep: string, max: number): string {
+export function pageTitle(name: string): string {
+  const clean = name.trim().replace(/\s+/g, ' ');
+  return clean.length + SUFFIX.length <= TITLE_MAX ? `${clean}${SUFFIX}` : clean;
+}
+
+export function pageDescription(input: string | string[]): string {
+  const sentences = (Array.isArray(input) ? input : [input])
+    .flatMap((part) => part.trim().replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/))
+    .filter(Boolean)
+    .map((s) => (/[.!?]$/.test(s) ? s : `${s}.`));
+
   let result = '';
-  for (const raw of parts) {
-    const part = raw.trim().replace(/\s+/g, ' ');
-    if (!part) continue;
-    const candidate = result ? `${result}${sep}${part}` : part;
-    if (candidate.length <= max) {
-      result = candidate;
-      continue;
-    }
-    const budget = max - result.length - (result ? sep.length : 0);
-    if (budget > 8) {
-      let cut = part.slice(0, budget).replace(/\s+\S*$/, '').trim();
-      cut = cut.replace(/[,;:—-]+$/, '').trim();
-      if (cut) result = result ? `${result}${sep}${cut}` : cut;
-    }
-    // Don't break: a later, shorter fragment may still fit in the small remaining budget.
+  for (const s of sentences) {
+    const next = result ? `${result} ${s}` : s;
+    if (next.length <= DESCRIPTION_MAX) result = next;
   }
-  return result;
-}
-
-/** Builds the full "base | MetLink" title, filling the base towards the 50–60 char band from real fragments. */
-export function clampTitle(input: string | string[]): string {
-  const parts = Array.isArray(input) ? input : [input];
-  const maxBase = 60 - SUFFIX.length; // 50
-  return composeText(parts, ' | ', maxBase);
-}
-
-/** Builds a description in the 140–155 char band from real fragments. */
-export function clampDescription(input: string | string[]): string {
-  const parts = Array.isArray(input) ? input : [input];
-  const MAX = 155;
-  return composeText(parts, ' ', MAX);
+  // If even the shortest sentence is too long, keep it whole rather than cut it.
+  return result || [...sentences].sort((a, b) => a.length - b.length)[0] || '';
 }
 
 export function buildMetadata({ path, title, description, ogType = 'website' }: SeoInput): Metadata {
-  const base = clampTitle(title);
-  const fullTitle = `${base}${SUFFIX}`;
-  const desc = clampDescription(description);
-  const url = `${SITE_URL}${path}`;
+  const fullTitle = pageTitle(title);
+  const desc = pageDescription(description);
+  const url = `${SITE_URL}${path === '/' ? '' : path}`;
 
   return {
     title: { absolute: fullTitle },
@@ -80,13 +53,16 @@ export function buildMetadata({ path, title, description, ogType = 'website' }: 
       type: ogType,
       url,
       siteName: SITE_NAME,
+      locale: 'en_IN',
       title: fullTitle,
       description: desc,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description: desc,
+      images: [OG_IMAGE.url],
     },
   };
 }

@@ -11,11 +11,13 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { LandingPage } from '@/components/landing-page';
+import { landingPages } from '@/lib/landing-data';
 
 const PROCESS = [
   { step: '01', title: 'Discovery & Strategy', desc: 'We learn your goals, audit what exists, and define clear success metrics before any build begins.' },
   { step: '02', title: 'Design & Build', desc: 'Our specialists design and develop the solution in tight, transparent iterations you can review.' },
-  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship — with a first working deliverable typically within about a week.' },
+  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship, in stages you can check.' },
   { step: '04', title: 'Optimize & Scale', desc: 'Post-launch we measure, optimize, and scale so results compound over time.' },
 ];
 
@@ -27,6 +29,8 @@ const catColors: Record<string, string> = {
 };
 
 export const dynamic = 'force-static';
+// Picks up newly published related articles.
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return getAllServiceSlugs();
@@ -38,10 +42,14 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const catData = getCategoryBySlug(category);
   if (!svcData || !catData) return {};
 
+  const path = `/services/${category}/${service}`;
+  const landing = landingPages[path];
+  if (landing) return buildMetadata({ path, title: landing.metaTitle, description: landing.metaDescription });
+
   return buildMetadata({
     path: `/services/${category}/${service}`,
-    title: [svcData.name, `${catData.name} Services`, svcData.tagline],
-    description: [svcData.tagline, `Part of MetLink's ${catData.name} services.`, svcData.description],
+    title: svcData.name,
+    description: [svcData.description, `${svcData.name} from MetLink, a company in Indore.`, svcData.tagline],
   });
 }
 
@@ -52,13 +60,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   if (!svcData || !catData) notFound();
 
+  // The main service pages have their own written content.
+  const landing = landingPages[`/services/${category}/${service}`];
+  if (landing) return <LandingPage content={landing} />;
+
   const accent = catColors[catData.slug] || '#2B80F0';
 
   const faqItems = [
-    { q: `How long does a typical ${svcData.name} project take?`, a: 'Timelines depend on scope, but most engagements deliver a first working milestone within about a week of kickoff, with a clear plan agreed upfront.' },
-    { q: `How much does ${svcData.name} cost?`, a: 'Every project is scoped to your needs. We work with budgets from ₹50K to ₹50L+ — share your goals and we’ll send a tailored estimate.' },
+    { q: `How long does a typical ${svcData.name} project take?`, a: 'It depends on the scope. We give you the timeline in writing with the quote, before work starts.' },
+    { q: `How much does ${svcData.name} cost?`, a: 'Price depends on what you need, the number of users and the tools to connect. Share your requirement and we will send a written quote.' },
     { q: 'Do you provide ongoing support after launch?', a: 'Yes. We offer continued optimization, monitoring, and support so your solution keeps improving and scaling over time.' },
-    { q: 'How do we get started?', a: 'Book a free strategy call or send us a message — we’ll align on goals and map out the fastest path to results.' },
+    { q: 'How do we get started?', a: 'Send the form, call or WhatsApp us. We will ask a few questions and suggest the next step.' },
   ];
 
   const crumbs = [
@@ -111,7 +123,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <p className="text-xs font-bold uppercase tracking-[0.2em] mb-3" style={{ color: accent }}>Capabilities</p>
               <h2 className=" mb-6" style={{ color: '#FFFFFF' }}>What We Will Deliver With {svcData.name}</h2>
               <p className="leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Our {svcData.name.toLowerCase()} services are comprehensive, tailored to your specific business goals, and designed to generate measurable ROI.
+                Our {svcData.name.toLowerCase()} services are comprehensive, tailored to your specific business goals, and built around how your team works.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">

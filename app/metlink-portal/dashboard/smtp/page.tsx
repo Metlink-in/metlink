@@ -1,4 +1,5 @@
 'use client';
+import { SITE_EMAIL } from '@/lib/site-config';
 import { useEffect, useState } from 'react';
 import { inp, label, card, row, field } from '../_components/styles';
 
@@ -7,7 +8,7 @@ interface SmtpCfg {
   user: string; pass: string; to: string; hasPass?: boolean;
 }
 
-const empty: SmtpCfg = { host: '', port: '587', secure: 'false', user: '', pass: '', to: 'hello@metlink.in' };
+const empty: SmtpCfg = { host: '', port: '587', secure: 'false', user: '', pass: '', to: SITE_EMAIL };
 
 export default function SmtpPage() {
   const [cfg, setCfg]         = useState<SmtpCfg>(empty);
@@ -81,7 +82,7 @@ export default function SmtpPage() {
           <div>
             <label style={label}>Email / Username</label>
             <input style={inp} value={cfg.user} onChange={e => set('user', e.target.value)}
-              placeholder="hello@metlink.in" />
+              placeholder={SITE_EMAIL} />
           </div>
           <div>
             <label style={label}>App Password {cfg.hasPass && !cfg.pass && <span style={{ color: 'rgba(43,128,240,0.8)', fontStyle: 'italic', fontWeight: 400 }}>(saved — leave blank to keep)</span>}</label>
@@ -97,7 +98,7 @@ export default function SmtpPage() {
         <div style={field}>
           <label style={label}>Send Inquiries To (your inbox)</label>
           <input style={inp} value={cfg.to} onChange={e => set('to', e.target.value)}
-            placeholder="hello@metlink.in" />
+            placeholder={SITE_EMAIL} />
         </div>
       </div>
 

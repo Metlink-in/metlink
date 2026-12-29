@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   TrendingUp, Sparkles, BrainCircuit, Code2, Settings, Cog,
@@ -60,8 +61,7 @@ export function resolveServiceIcon(name: string): LucideIcon {
 
 /** White line icon chosen to match a service's label. */
 export function AutoServiceIcon({ name, className, strokeWidth = 1.4 }: { name: string; className?: string; strokeWidth?: number }) {
-  const Icon = resolveServiceIcon(name);
-  return <Icon className={className} strokeWidth={strokeWidth} />;
+  return createElement(resolveServiceIcon(name), { className, strokeWidth });
 }
 
 // One white line-icon per service/industry slug, matching the reference style.
@@ -109,6 +109,11 @@ const ICONS: Record<string, LucideIcon> = {
   'mlops-consulting-services': Package,
 
   // ── Software Development ──
+  'website-development': Globe,
+  'crm-development': Users,
+  'erp-development': Factory,
+  'tally-integration': Plug,
+  'whatsapp-automation': MessageCircle,
   'custom-software-development': Code2,
   'saas-development': Cloud,
   'software-consulting': Compass,

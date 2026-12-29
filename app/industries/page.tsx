@@ -19,11 +19,8 @@ const crumbs = [
 export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/industries',
-    title: ['Industries We Serve', 'AI & Software Solutions'],
-    description: [
-      "We bring AI, automation, and software expertise to the industries that move the world, tailored to each domain's realities.",
-      `Serving ${industries.map((i) => i.name).join(', ')}.`,
-    ],
+    title: 'Industries We Serve',
+    description: 'Software and AI solutions for finance, insurance, manufacturing, logistics, hospitality, retail, healthcare and more, from MetLink in Indore.',
   });
 }
 
@@ -101,7 +98,7 @@ export default function IndustriesPage() {
                     <h3 className="text-base font-bold mb-2 group-hover:text-[#2B80F0] transition-colors" style={{ color: '#FFFFFF' }}>{tp.name}</h3>
                     <p className="text-xs leading-relaxed mb-4 line-clamp-2 flex-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{tp.tagline}</p>
                     <div className="flex items-center gap-1 text-xs font-bold transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                      Learn more <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      {tp.name} details <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </Link>
                 </StaggerItem>

@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLead } from '@/lib/track';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
@@ -71,7 +72,7 @@ export function Header() {
               <Link href="/" className="flex items-center shrink-0 group">
                 <Image
                   src="/WhatsApp_Image_2026-04-30_at_7.30.41_PM-removebg-preview.png"
-                  alt="MetLink" width={559} height={447} priority
+                  alt="MetLink" width={138} height={110} priority
                   className="transition-opacity duration-200 group-hover:opacity-80"
                   style={{ height: '110px', width: 'auto', objectFit: 'contain' }}
                 />
@@ -160,6 +161,7 @@ export function Header() {
 
                 <MobileMegaSection title="Services" basePath="/services" groups={servicesMenu.groups}
                   openGroup={mobileGroup} setOpenGroup={setMobileGroup} onClose={() => setMobileOpen(false)} />
+                <MobileNavLink href="/software-company-indore" onClose={() => setMobileOpen(false)}>Software company in Indore</MobileNavLink>
                 <MobileMegaSection title="Industries" basePath="/industries" groups={industriesMenu.groups}
                   openGroup={mobileGroup} setOpenGroup={setMobileGroup} onClose={() => setMobileOpen(false)} />
 
@@ -242,6 +244,13 @@ export function Header() {
                         );
                       })}
                     </ul>
+                    {menu.basePath === '/services' && (
+                      <Link href="/software-company-indore" onClick={() => setActiveMenu(null)}
+                        className="block mt-3 px-3 py-2.5 text-sm hover:text-[#5FA8FF] transition-colors"
+                        style={{ color: 'rgba(255,255,255,0.7)', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                        Software company in Indore
+                      </Link>
+                    )}
                   </div>
 
                   {/* Right grid */}
@@ -385,6 +394,7 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
       setSubmitted(true);
+      trackLead('form_submit', { source: 'proposal' });
       setTimeout(onClose, 2800);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -424,21 +434,21 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
                 style={{ width: 160, height: 'auto', objectFit: 'contain' }} />
             </div>
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-4" style={{ color: '#2B80F0' }}>
-              Limited Spots Available
+              Free consultation
             </p>
             <h2 className="text-2xl font-black leading-tight mb-3" style={{ color: '#FFFFFF', letterSpacing: '-0.02em' }}>
-              Schedule Your<br />
-              <span style={{ color: '#2B80F0' }}>Success Story</span>
+              Get Your<br />
+              <span style={{ color: '#2B80F0' }}>Free Proposal</span>
             </h2>
             <p className="text-sm leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              Join 80+ businesses growing with AI-powered marketing and development.
+              Tell us what you need and get a written quote.
             </p>
             <ul className="space-y-3">
               {[
-                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Average 70% revenue growth' },
-                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'First deliverables in 7 days' },
-                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'NDA signed before we begin' },
-                { icon: <Bot className="w-3.5 h-3.5" />,        text: 'AI-powered execution' },
+                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Written quote before work starts' },
+                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'One team from plan to launch' },
+                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'Built around how you work' },
+                { icon: <Bot className="w-3.5 h-3.5" />,        text: 'Based in Indore' },
               ].map(({ icon, text }) => (
                 <li key={text} className="flex items-center gap-3 text-sm" style={{ color: 'rgba(255,255,255,0.75)' }}>
                   <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
@@ -467,7 +477,7 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
               </div>
               <h3 className="text-xl font-black mb-2" style={{ color: '#FFFFFF' }}>Request Received!</h3>
               <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                Our strategy team will reach out within 24 hours.
+                Thank you. We have received your enquiry and will contact you.
               </p>
             </div>
           ) : (
@@ -475,7 +485,7 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
               <div className="mb-6 pr-8">
                 <h3 className="text-xl font-black mb-1" style={{ color: '#FFFFFF' }}>Get My Free Proposal</h3>
                 <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                  Complete the form and we&apos;ll validate your idea now.
+                  Fill in the form and we&apos;ll reply about your project.
                 </p>
               </div>
 
@@ -523,7 +533,7 @@ function ProposalPopup({ onClose }: { onClose: () => void }) {
                 </button>
 
                 <p className="text-center text-[11px] mt-1" style={{ color: '#2B80F0' }}>
-                  ✓ Your idea is 100% protected by our Non Disclosure Agreement.
+                  We use your details only to reply to you.
                 </p>
               </form>
             </>

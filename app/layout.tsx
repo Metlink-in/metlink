@@ -3,10 +3,11 @@ import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { PublicShell } from '@/components/public-shell';
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, SITE_EMAIL, SITE_PHONE } from '@/lib/site-config';
 import { getSection } from '@/lib/get-section';
 import { organizationSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
+import { OG_IMAGE } from '@/lib/seo';
 import './globals.css';
 
 const dm = DM_Sans({
@@ -19,7 +20,7 @@ const dm = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Grow with AI',
+    default: 'AI Automation, CRM, ERP & Web Development | MetLink',
     template: '%s | MetLink',
   },
   // Favicon/apple-touch/manifest icons are handled by the file-convention
@@ -27,23 +28,11 @@ export const metadata: Metadata = {
   // intentionally not declared here so they don't produce duplicate/conflicting
   // <link> tags (that mismatch was why the favicon wasn't rendering correctly).
   description:
-    'MetLink is a full-service AI marketing & development agency — digital marketing, creative media, AI automation, and custom software that drives measurable revenue growth.',
-  keywords: ['AI agency', 'digital marketing', 'software development', 'AI automation', 'performance marketing', 'MetLink'],
+    'MetLink builds websites, custom CRM and ERP software, and WhatsApp and AI automation for growing businesses.',
   authors: [{ name: 'MetLink' }],
   creator: 'MetLink',
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: 'https://metlink.in',
-    siteName: 'MetLink',
-    title: 'MetLink — AI Marketing & Development Agency',
-    description: 'AI-powered marketing, creative media, and software development for ambitious businesses.',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'MetLink — AI Marketing & Development Agency',
-    description: 'AI-powered marketing, creative media, and software development.',
-  },
+  openGraph: { type: 'website', locale: 'en_IN', siteName: 'MetLink', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
   robots: { index: true, follow: true },
 };
 
@@ -64,8 +53,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const sameAs = Object.values(social ?? {}).filter((url) => url && url !== '#');
   const orgSchema = organizationSchema({
     sameAs,
-    email: contact?.email,
-    telephone: contact?.phone,
+    email: contact?.email || SITE_EMAIL,
+    telephone: contact?.phone || SITE_PHONE,
   });
 
   return (

@@ -1,6 +1,27 @@
-import { SITE_URL, SITE_NAME } from './site-config';
+import { SITE_URL, SITE_NAME, SITE_CITY, SITE_REGION, SITE_EMAIL, SITE_PHONE } from './site-config';
 
-const abs = (path: string) => `${SITE_URL}${path}`;
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`);
+
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: SITE_CITY,
+  addressRegion: SITE_REGION,
+  addressCountry: 'IN',
+};
+
+/** For the Indore page only: the same details the page shows. */
+export function localBusinessSchema(path: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: SITE_NAME,
+    url: abs(path),
+    image: abs('/og-image.png'),
+    telephone: SITE_PHONE,
+    email: SITE_EMAIL,
+    address,
+  };
+}
 
 export interface BreadcrumbItem {
   name: string;
@@ -15,6 +36,7 @@ export function organizationSchema(opts: { sameAs?: string[]; email?: string; te
     name: SITE_NAME,
     url: SITE_URL,
     logo: abs('/favicon-logo.png'),
+    address,
     ...(sameAs.length ? { sameAs } : {}),
     ...(email || telephone
       ? {
@@ -82,7 +104,7 @@ export function articleSchema(opts: {
     url: abs(path),
     mainEntityOfPage: abs(path),
     ...(datePublished ? { datePublished } : {}),
-    ...(authorName ? { author: { '@type': 'Person', name: authorName } } : {}),
+    ...(authorName ? { author: { '@type': authorName.includes(SITE_NAME) ? 'Organization' : 'Person', name: authorName } } : {}),
     ...(image ? { image: abs(image) } : {}),
     publisher: {
       '@type': 'Organization',

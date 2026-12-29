@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SectionBackdrop } from '@/components/section-backdrop';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle, TrendingUp } from 'lucide-react';
-import { getAllIndustryTopicSlugs, getTopicBySlug, getIndustryBySlug } from '@/lib/industries-data';
+import { getAllIndustryTopicSlugs, getTopicBySlug, getIndustryBySlug, industries } from '@/lib/industries-data';
 import { TileIcon } from '@/components/tile-icon';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
 import { FaqAccordion } from '@/components/faq-accordion';
@@ -12,10 +12,14 @@ import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 
+// Some solutions exist in more than one industry; their titles name the industry.
+const allNames = industries.flatMap((i) => i.topics.map((t) => t.name));
+const isSharedName = (name: string) => allNames.indexOf(name) !== allNames.lastIndexOf(name);
+
 const PROCESS = [
   { step: '01', title: 'Discovery & Strategy', desc: 'We learn your goals and constraints, then define clear success metrics before any build begins.' },
   { step: '02', title: 'Design & Build', desc: 'Our specialists design and develop the solution in tight, transparent iterations.' },
-  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship — with a first working deliverable typically within about a week.' },
+  { step: '03', title: 'Test & Launch', desc: 'We rigorously test, refine, and ship, in stages you can check.' },
   { step: '04', title: 'Optimize & Scale', desc: 'Post-launch we measure, optimize, and scale so results compound over time.' },
 ];
 
@@ -35,12 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
 
   return buildMetadata({
     path: `/industries/${industry}/${topic}`,
-    title: [tpData.name, indData.name, tpData.tagline],
-    description: [
-      tpData.tagline,
-      `Part of MetLink's ${indData.name} industry solutions: ${tpData.features.slice(0, 2).join(', ').toLowerCase()}.`,
-      tpData.description,
-    ],
+    title: isSharedName(tpData.name) ? `${tpData.name}: ${indData.name}` : tpData.name,
+    description: [tpData.description, `${tpData.name} for ${indData.name} businesses, from MetLink.`],
   });
 }
 
@@ -52,9 +52,9 @@ export default async function IndustryTopicPage({ params }: { params: Promise<{ 
 
   const faqItems = [
     { q: `How does ${tpData.name} apply to the ${indData.name.toLowerCase()} industry?`, a: `We tailor every solution to ${indData.name.toLowerCase()}-specific workflows, data, and compliance needs so it fits how your business actually operates.` },
-    { q: 'How long does implementation take?', a: 'Timelines depend on scope, but most engagements deliver a first working milestone within about a week of kickoff.' },
-    { q: 'What does it cost?', a: 'Every project is scoped to your needs. We work with budgets from ₹50K to ₹50L+ — share your goals and we’ll send a tailored estimate.' },
-    { q: 'How do we get started?', a: 'Book a free strategy call or message us — we’ll align on goals and map the fastest path to results.' },
+    { q: 'How long does implementation take?', a: 'It depends on the scope. We give you the timeline in writing with the quote, before work starts.' },
+    { q: 'What does it cost?', a: 'Price depends on what you need, the number of users and the tools to connect. Share your requirement and we will send a written quote.' },
+    { q: 'How do we get started?', a: 'Send the form, call or WhatsApp us. We will ask a few questions and suggest the next step.' },
   ];
 
   const crumbs = [

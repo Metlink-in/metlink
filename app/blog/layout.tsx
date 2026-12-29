@@ -5,11 +5,8 @@ import { buildMetadata } from '@/lib/seo';
 export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/blog',
-    title: 'The MetLink Blog — AI, Marketing & Software Insights',
-    description: [
-      'Actionable insights on AI, marketing, software, and creative strategy, from the team that builds it every day.',
-      'Covering AI & Automation, Digital Marketing, Creative Media, and Software Development.',
-    ],
+    title: 'Blog: AI, Software and Marketing Guides',
+    description: 'Guides on AI, automation, software and digital marketing from MetLink, a company in Indore, for owners and teams of growing businesses.',
   });
 }
 

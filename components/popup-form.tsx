@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLead } from '@/lib/track';
 import { useState, useEffect } from 'react';
 import { X, CheckCircle, TrendingUp, Shield, Clock, Zap, ChevronDown } from 'lucide-react';
 import { useBudgetOptions } from '@/lib/use-budget-options';
@@ -13,13 +14,31 @@ export function PopupForm() {
   const [error, setError]         = useState('');
   const [errors, setErrors]       = useState<Record<string, string>>({});
 
+  // Show once per visitor: after half the page is scrolled, or when the mouse
+  // leaves through the top of the window. Never on the contact page.
   useEffect(() => {
-    if (sessionStorage.getItem('ml_popup')) return;
-    const t = setTimeout(() => setOpen(true), 10000);
-    return () => clearTimeout(t);
+    if (localStorage.getItem('ml_popup') || window.location.pathname === '/contact') return;
+    const show = () => {
+      if (localStorage.getItem('ml_popup')) return;
+      localStorage.setItem('ml_popup', '1');
+      setOpen(true);
+      stop();
+    };
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= 0.5) show();
+    };
+    const onExit = (e: MouseEvent) => { if (!e.relatedTarget && e.clientY <= 0) show(); };
+    const stop = () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseout', onExit);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseout', onExit);
+    return stop;
   }, []);
 
-  const close = () => { sessionStorage.setItem('ml_popup', '1'); setOpen(false); };
+  const close = () => setOpen(false);
 
   const validate = () => {
     const er: Record<string, string> = {};
@@ -54,6 +73,7 @@ export function PopupForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed.');
       setSubmitted(true);
+      trackLead('form_submit', { source: 'popup' });
       setTimeout(close, 3000);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -69,15 +89,15 @@ export function PopupForm() {
   const inputBorder = 'rgba(255,255,255,0.10)';
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4" role="dialog" aria-modal="true">
-      {/* Backdrop */}
-      <div className="absolute inset-0 animate-fadeInScale"
+    <div className="fixed inset-x-0 bottom-0 z-[200] flex items-end justify-center px-3 pb-3 sm:inset-0 sm:items-center sm:px-4 sm:pb-0" role="dialog" aria-label="Get a free proposal">
+      {/* Backdrop — desktop only; on phones the page stays visible behind the sheet */}
+      <div className="hidden sm:block absolute inset-0 animate-fadeInScale"
         style={{ background: 'rgba(5,11,20,0.65)', backdropFilter: 'blur(6px)' }}
         onClick={close} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl animate-slideInUp flex flex-col md:flex-row"
-        style={{ maxHeight: '92vh', background: '#0B1628', border: '1px solid rgba(255,255,255,0.10)', boxShadow: '0 32px 80px rgba(0,0,0,0.5)' }}>
+      <div className="relative w-full max-w-3xl max-h-[70vh] sm:max-h-[92vh] rounded-2xl overflow-hidden shadow-2xl animate-slideInUp flex flex-col md:flex-row"
+        style={{ background: '#0B1628', border: '1px solid rgba(255,255,255,0.10)', boxShadow: '0 32px 80px rgba(0,0,0,0.5)' }}>
 
         {/* ── LEFT PANEL ── */}
         <div className="relative md:w-[42%] flex-shrink-0 p-8 hidden md:flex flex-col justify-between overflow-hidden"
@@ -99,25 +119,25 @@ export function PopupForm() {
             />
 
             <p className="text-[10px] font-black uppercase tracking-[0.35em] mb-3" style={{ color: '#5FA8FF' }}>
-              Limited Spots Available
+              Free consultation
             </p>
             <h2 className="text-2xl font-black text-white leading-tight mb-3">
-              Schedule Your<br />
+              Get Your<br />
               <span style={{ color: '#5FA8FF' }}>
-                Success Story
+                Free Proposal
               </span>
             </h2>
             <p className="text-sm leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.45)' }}>
-              Join 250+ businesses growing with AI-powered marketing and development.
+              Tell us what you need and get a written quote.
             </p>
 
             {/* Trust points */}
             <div className="space-y-3">
               {[
-                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Average 70% revenue growth',  color: '#2B80F0' },
-                { icon: <Clock className="w-3.5 h-3.5" />,      text: 'First deliverables in 7 days', color: '#2B80F0' },
-                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'NDA signed before we begin',   color: '#2B80F0' },
-                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'AI-powered execution',         color: '#2B80F0' },
+                { icon: <TrendingUp className="w-3.5 h-3.5" />, text: 'Written quote before work starts',  color: '#2B80F0' },
+                { icon: <Clock className="w-3.5 h-3.5" />,      text: 'One team from plan to launch', color: '#2B80F0' },
+                { icon: <Shield className="w-3.5 h-3.5" />,     text: 'Built around how you work',   color: '#2B80F0' },
+                { icon: <Zap className="w-3.5 h-3.5" />,        text: 'Based in Indore',         color: '#2B80F0' },
               ].map(p => (
                 <div key={p.text} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
@@ -143,7 +163,7 @@ export function PopupForm() {
             <X className="w-4 h-4" />
           </button>
 
-          <div className="p-8 flex-1 flex flex-col justify-center">
+          <div className="p-5 sm:p-8 flex-1 flex flex-col justify-center">
             {submitted ? (
               <div className="text-center py-10 animate-fadeInScale">
                 <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5"
@@ -151,13 +171,13 @@ export function PopupForm() {
                   <CheckCircle className="w-10 h-10 text-white" />
                 </div>
                 <h3 className="text-2xl font-black mb-2" style={{ color: '#FFFFFF' }}>You&apos;re In!</h3>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Our strategy team will reach out within 24 hours.</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Thank you. We have received your enquiry and will contact you.</p>
               </div>
             ) : (
               <>
                 <div className="mb-7">
                   <h3 className="text-xl font-black mb-1" style={{ color: '#FFFFFF' }}>Get My Free Proposal</h3>
-                  <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Complete the form and we&apos;ll validate your idea now.</p>
+                  <p className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Fill in the form and we&apos;ll reply about your project.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -236,7 +256,7 @@ export function PopupForm() {
                   </button>
 
                   <p className="text-center text-[10px] font-bold" style={{ color: '#2B80F0' }}>
-                    ✓ Your idea is 100% protected by our Non Disclosure Agreement.
+                    We use your details only to reply to you.
                   </p>
                 </form>
               </>

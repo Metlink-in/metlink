@@ -1,38 +1,44 @@
+import { SITE_EMAIL, SITE_PHONE, SITE_LOCATION } from './site-config';
 // Default site content, used as fallback when MongoDB has no data yet
 
 export const defaults: Record<string, unknown> = {
+  // Homepage copy. The H1 is headline1 + headline2.
   hero: {
-    badge: 'AI-First Digital Agency',
-    headline1: 'We build',
-    headline2: 'AI systems',
-    headline3: 'that scale',
-    subheadline: 'Strategy, design, and engineering, one team shipping production AI for ambitious brands. From idea to live product in days.',
-    cta1Text: 'Start building with AI',
+    badge: 'Software and marketing company in Indore',
+    headline1: 'Websites, CRM, ERP and AI automation',
+    headline2: 'that run your business',
+    headline3: '',
+    subheadline: 'We build the software and the marketing behind growing businesses. Get a website that brings enquiries, a CRM that follows up, an ERP that tracks your stock, and automation that handles the repeat work.',
+    cta1Text: 'Get a written quote',
     cta1Href: '/contact',
-    cta2Text: 'Read our blog',
-    cta2Href: '/blog',
-    stat1Value: '150+', stat1Label: 'Projects',
-    stat2Value: '80+',  stat2Label: 'Clients',
-    stat3Value: '$10M+', stat3Label: 'Revenue',
-    stat4Value: '94%',  stat4Label: 'Retention',
+    cta2Text: 'See our services',
+    cta2Href: '/services',
+    // Owner's current figures. 100+ is the lower of the two client counts the old site showed.
+    stat1Value: '450+',
+    stat1Label: 'Projects',
+    stat2Value: '100+',
+    stat2Label: 'Clients',
   },
 
+  // Company page number strip. Add only numbers you can prove. Empty = hidden.
   stats: [
-    { value: '4+',   label: 'Years' },
-    { value: '80+',  label: 'Clients' },
-    { value: '150+', label: 'Projects' },
-    { value: '40+',  label: 'Team' },
+    { value: '450+', label: 'Projects' },
+    { value: '100+', label: 'Clients' },
   ],
 
+  // Client logos shown with permission. Uploads from the admin panel also work.
   clients: [
-    { name: 'TechFlow',   industry: 'SaaS',           color: '#2B80F0' },
-    { name: 'FinEdge',    industry: 'FinTech',         color: '#10B981' },
-    { name: 'NexaCart',   industry: 'E-Commerce',      color: '#F59E0B' },
-    { name: 'HealthSync', industry: 'Healthcare',      color: '#EF4444' },
-    { name: 'PropX',      industry: 'Real Estate',     color: '#8B5CF6' },
-    { name: 'DataCore',   industry: 'Analytics',       color: '#06B6D4' },
-    { name: 'GrowthLabs', industry: 'Growth Agency',   color: '#EC4899' },
-    { name: 'CloudBase',  industry: 'Infrastructure',  color: '#3ECF8E' },
+    { name: 'AVI-OIL', industry: '', color: '#2B80F0', logo: '/clients/client-01.webp' },
+    { name: 'The Brand Ant', industry: '', color: '#2B80F0', logo: '/clients/client-02.webp' },
+    { name: 'Trinity Agents', industry: '', color: '#2B80F0', logo: '/clients/client-03.webp' },
+    { name: 'Biovikaa Healthcare', industry: '', color: '#2B80F0', logo: '/clients/client-04.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-05.webp' },
+    { name: 'TAKA', industry: '', color: '#2B80F0', logo: '/clients/client-06.webp' },
+    { name: 'Netforte', industry: '', color: '#2B80F0', logo: '/clients/client-07.webp' },
+    { name: 'The Xtrim Podcast', industry: '', color: '#2B80F0', logo: '/clients/client-08.webp' },
+    { name: 'Edition Studio', industry: '', color: '#2B80F0', logo: '/clients/client-09.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-10.webp' },
+    { name: '', industry: '', color: '#2B80F0', logo: '/clients/client-11.webp' },
   ],
 
   // Per-section show/hide toggles for the homepage. Toggle back on any time from
@@ -41,36 +47,34 @@ export const defaults: Record<string, unknown> = {
     testimonials: false,
   },
 
-  testimonials: [
-    { quote: "MetLink shipped our AI customer support agent in 6 days. Support load dropped 65% in the first month.", name: 'Sarah K.', title: 'VP Product · Series B SaaS', metric: '65%', metricLabel: 'fewer support tickets', stars: 5 },
-    { quote: "Their performance marketing team 4x'd our ROAS in 90 days. I've never seen results move this fast.", name: 'Marcus T.', title: 'CMO · DTC Brand', metric: '4×', metricLabel: 'return on ad spend', stars: 5 },
-    { quote: "The software they built scaled from 0 to 50k users without a single architecture change. Remarkable.", name: 'Priya S.', title: 'CTO · FinTech Startup', metric: '50k', metricLabel: 'users without re-arch', stars: 5 },
-  ],
+  // Add only real testimonials from clients who agreed to be quoted.
+  testimonials: [],
 
   whyus: [
-    { title: 'End-to-End Partner',    desc: 'Strategy, design, dev, and deployment, one accountable team, no handoffs.' },
-    { title: 'AI-First Execution',    desc: 'Every project integrates cutting-edge AI to deliver compounding results.' },
-    { title: 'Real-Time Insights',    desc: 'Live KPI dashboards. Zero ambiguity on what your investment is doing.' },
-    { title: 'Ship in 7 Days',        desc: 'No lengthy discovery. First working deliverables in one week, guaranteed.' },
-    { title: 'Measurable ROI',        desc: 'We define success metrics upfront and own every single one of them.' },
-    { title: 'Scalable Systems',      desc: 'Built to grow from 10 to 10 million users without re-architecting.' },
+    { title: 'One team', desc: 'The same team handles planning, design, development and launch. You do not have to coordinate vendors.' },
+    { title: 'Built around your work', desc: 'We first learn how your team works today. Then we build the screens and steps to match it.' },
+    { title: 'Written quote first', desc: 'You get the scope, price and timeline in writing before any work starts.' },
+    { title: 'See progress early', desc: 'We show you working screens in stages, so you can correct things before launch.' },
+    { title: 'Connects to your tools', desc: 'We link your new system with WhatsApp, Tally, your website and other tools you already use.' },
+    { title: 'Based in Indore', desc: 'Meet us in Indore or work with us online from anywhere in India.' },
   ],
 
   process: [
-    { num: '01', title: 'Discover & Define',  desc: "Deep-dive strategy session. We map your goals and find where AI creates the most leverage." },
-    { num: '02', title: 'Build & Integrate',  desc: "We ship working systems in days, not months. Modular, tested, integrated into your stack." },
-    { num: '03', title: 'Scale & Optimize',   desc: "We monitor, retrain, and evolve continuously, performance compounds over time." },
+    { num: '01', title: 'Tell us the problem', desc: 'Send the form, call or WhatsApp us. Describe what takes too much time or gets missed.' },
+    { num: '02', title: 'Get a written quote', desc: 'We ask questions, note your requirements and send the scope, price and timeline.' },
+    { num: '03', title: 'Build and review', desc: 'We build in stages. You check each stage and tell us what to change.' },
+    { num: '04', title: 'Launch and support', desc: 'We move your data, train your team and go live. We agree the support terms in writing.' },
   ],
 
   company: {
     aboutTitle: 'About MetLink',
-    para1: 'MetLink was founded with a single conviction: that the gap between ambitious businesses and world-class digital execution doesn\'t have to exist.',
-    para2: 'We\'re a full-service AI marketing and development agency, combining the strategic horsepower of a top-tier marketing firm with the technical depth of a software studio. We don\'t do cookie-cutter. Every engagement is custom-built around your goals.',
-    para3: 'From brand identity to machine learning systems, from performance ads to enterprise software, we handle the full stack of what it takes to grow a modern digital business.',
-    mission:  'To empower businesses with AI-powered marketing and technology that creates lasting competitive advantages.',
-    vision:   'To become the most trusted AI marketing and development partner for ambitious businesses worldwide.',
-    approach: 'Data-first strategy, creative excellence, and ruthless focus on metrics that actually move the needle.',
-    promise:  'Transparent pricing, honest communication, and zero-compromise quality on every single project.',
+    para1: 'MetLink is a software and marketing company based in Indore, Madhya Pradesh.',
+    para2: 'We build websites, custom CRM and ERP software, and WhatsApp and AI automation. We also handle SEO, Google and Meta ads, and social media.',
+    para3: 'Most of our work starts with one problem, such as missed follow-ups or stock that does not match. We fix that first and add more only when you need it.',
+    mission:  'Help growing businesses spend less time on repeat work and more time on customers.',
+    vision:   'Every business we work with should see its leads, orders and stock clearly.',
+    approach: 'Understand your work first. Build in small stages. Check results with you.',
+    promise:  'Clear scope and price in writing, and honest advice, including when you do not need custom software.',
   },
 
   values: [
@@ -82,25 +86,20 @@ export const defaults: Record<string, unknown> = {
     { title: 'Speed & Reliability',  desc: 'Fast execution without cutting corners. We deliver on time, every time.' },
   ],
 
-  timeline: [
-    { year: '2022', event: 'MetLink Founded',       desc: 'Started as a 3-person digital marketing consultancy in Indore.' },
-    { year: '2023', event: 'AI Division Launch',    desc: 'Expanded into AI development, delivering first custom ML models.' },
-    { year: '2024', event: '50 Clients Milestone',  desc: 'Crossed 50 active clients across 10+ industries globally.' },
-    { year: '2025', event: 'Software Studio',        desc: 'Launched full-service software development, web, mobile, cloud.' },
-    { year: '2026', event: 'Global Expansion',       desc: "Serving clients across multiple countries as India's leading AI-first marketing & development agency." },
-  ],
+  // Company milestones. Add only dates and events you can prove. Empty = hidden.
+  timeline: [],
 
   team: [
     { name: 'Jitesh Bawaskar', role: 'Founder', specialty: 'AI Strategy & Business Development', initials: 'JB', color: '#2B80F0' },
   ],
 
   contact: {
-    email: 'hello@metlink.in',
-    phone: '+91 123 456 7890',
-    location: 'Indore, India',
-    responseTime: '< 2 Hours',
-    emailNote: 'Reply within 2 hours',
-    phoneNote: '9AM – 6PM IST',
+    email: SITE_EMAIL,
+    phone: SITE_PHONE,
+    location: SITE_LOCATION,
+    responseTime: '',
+    emailNote: 'Write to us any time',
+    phoneNote: 'Call or WhatsApp',
     locationNote: 'By appointment',
   },
 
@@ -112,39 +111,46 @@ export const defaults: Record<string, unknown> = {
   },
 
   footer: {
-    tagline: 'AI-first marketing and high-performance software for ambitious businesses that want to lead.',
+    tagline: 'Websites, CRM, ERP, automation and digital marketing. Based in Indore.',
     copyright: 'MetLink. All rights reserved.',
     columns: [
       {
         heading: 'Services',
         links: [
-          { label: 'Digital Marketing', href: '/services/digital-marketing' },
-          { label: 'Creative Media',    href: '/services/creative-media' },
-          { label: 'AI Automation',     href: '/services/ai-automation' },
-          { label: 'Software Dev',      href: '/services/software-development' },
+          { label: 'Website Development', href: '/services/software-development/website-development' },
+          { label: 'Custom CRM', href: '/services/software-development/crm-development' },
+          { label: 'Custom ERP', href: '/services/software-development/erp-development' },
+          { label: 'Tally Integration', href: '/services/automation-first/tally-integration' },
+          { label: 'WhatsApp Automation', href: '/services/automation-first/whatsapp-automation' },
+          { label: 'Business Automation', href: '/services/automation-first' },
+          { label: 'Digital Marketing',  href: '/services/digital-marketing' },
+          { label: 'Software Development', href: '/services/software-development' },
+          { label: 'Generative AI',      href: '/services/generative-ai' },
+          { label: 'AI and ML',          href: '/services/ai-ml' },
         ],
       },
       {
-        heading: 'Solutions',
+        heading: 'Industries',
         links: [
-          { label: 'Performance Marketing', href: '/services/digital-marketing/performance-marketing' },
-          { label: 'SEO & Content',         href: '/services/digital-marketing/seo-content' },
-          { label: 'Web Development',       href: '/services/software-development/web-development' },
-          { label: 'AI Development',        href: '/services/ai-automation/ai-development' },
-          { label: 'Brand Identity',        href: '/services/creative-media/brand-identity' },
+          { label: 'Finance',     href: '/industries/finance' },
+          { label: 'Healthcare',  href: '/industries/healthcare' },
+          { label: 'Retail',      href: '/industries/retail' },
+          { label: 'Manufacturing', href: '/industries/manufacturing' },
+          { label: 'Logistics',   href: '/industries/logistics' },
         ],
       },
       {
         heading: 'Resources',
         links: [
           { label: 'Blog',    href: '/blog' },
-          { label: 'Product', href: '/product' },
+          { label: 'All services', href: '/services' },
         ],
       },
       {
         heading: 'Company',
         links: [
           { label: 'About Us',         href: '/company' },
+          { label: 'Software Company in Indore', href: '/software-company-indore' },
           { label: 'Contact',          href: '/contact' },
           { label: 'Privacy Policy',   href: '/privacy' },
           { label: 'Terms of Service', href: '/terms' },

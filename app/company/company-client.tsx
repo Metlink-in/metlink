@@ -46,7 +46,7 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="text-base sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              An AI-first marketing and development agency, founded on the belief that every business deserves access to world-class technology, creativity, and strategic thinking.
+              We are a software and marketing company in Indore. We build websites, CRM, ERP and automation, and help businesses get enquiries online.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
@@ -66,10 +66,11 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Stats — shown only when real numbers have been added in the admin panel */}
+      {statsList.length > 0 && (
       <section className="relative overflow-hidden isolate" style={{ background: '#0B1628', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <SectionBackdrop behind />
-        <StaggerChildren className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <StaggerChildren className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-wrap justify-center gap-x-20 gap-y-8 text-center">
           {statsList.map(([v, l]) => (
             <StaggerItem key={l}>
               <p className="text-4xl font-black mb-1 gradient-text-cyan">{v}</p>
@@ -78,6 +79,7 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
           ))}
         </StaggerChildren>
       </section>
+      )}
 
       {/* Mission & Vision */}
       <section className="py-16 sm:py-24 relative overflow-hidden isolate" style={{ background: '#07111F' }}>
@@ -91,17 +93,17 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
                 <span style={{ color: '#2B80F0' }}>MetLink</span>
               </h2>
               <div className="space-y-4 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                <p>{company.para1 || "MetLink was founded with a single conviction: that the gap between ambitious businesses and world-class digital execution doesn't have to exist."}</p>
-                <p>{company.para2 || "We're a full-service AI marketing and development agency, combining the strategic horsepower of a top-tier marketing firm with the technical depth of a software studio. We don't do cookie-cutter. Every engagement is custom-built around your goals."}</p>
-                <p>{company.para3 || "From brand identity to machine learning systems, from performance ads to enterprise software, we handle the full stack of what it takes to grow a modern digital business."}</p>
+                <p>{company.para1}</p>
+                <p>{company.para2}</p>
+                <p>{company.para3}</p>
               </div>
             </FadeIn>
             <StaggerChildren className="grid grid-cols-2 gap-4">
               {[
-                { Icon: Target,    title: 'Our Mission',  desc: company.mission  || 'To empower businesses with AI-powered marketing and technology that creates lasting competitive advantages.' },
-                { Icon: Eye,       title: 'Our Vision',   desc: company.vision   || 'To become the most trusted AI marketing and development partner for ambitious businesses worldwide.' },
-                { Icon: BarChart2, title: 'Our Approach', desc: company.approach || 'Data-first strategy, creative excellence, and ruthless focus on metrics that actually move the needle.' },
-                { Icon: Shield,    title: 'Our Promise',  desc: company.promise  || 'Transparent pricing, honest communication, and zero-compromise quality on every single project.' },
+                { Icon: Target,    title: 'Our Mission',  desc: company.mission },
+                { Icon: Eye,       title: 'Our Vision',   desc: company.vision },
+                { Icon: BarChart2, title: 'Our Approach', desc: company.approach },
+                { Icon: Shield,    title: 'Our Promise',  desc: company.promise },
               ].map(item => (
                 <StaggerItem key={item.title}>
                   <div className="p-6 rounded-2xl transition-all hover:-translate-y-1 cursor-default h-full"
@@ -295,7 +297,7 @@ export default function CompanyClient({ company, valuesList, teamList, milestone
             <span style={{ color: '#2B80F0' }}>With Us</span>?
           </h2>
           <p className="mb-10 text-lg" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            Whether you&apos;re a startup or an enterprise, we&apos;re the growth partner you&apos;ve been looking for.
+            Tell us the problem you want to fix. We will tell you how we would solve it.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="https://www.metlinkai.com/contact"

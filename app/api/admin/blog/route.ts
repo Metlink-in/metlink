@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { connectDB } from '@/lib/mongodb';
 import { BlogPostModel } from '@/lib/models/BlogPost';
 import { SubscriberModel } from '@/lib/models/Subscriber';
@@ -109,6 +110,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     await connectDB();
     const post = await BlogPostModel.create(body);
+    revalidatePath('/blog');
     if (post.published !== false) {
       try {
         await notifyNewPost({ title: post.title, slug: post.slug, excerpt: post.excerpt, category: post.category, author: post.author });

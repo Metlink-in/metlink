@@ -115,7 +115,11 @@ export default function BlogList() {
     setLoading(false);
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    fetch('/api/admin/blog')
+      .then((res) => res.json())
+      .then((data) => { setPosts(data); setLoading(false); });
+  }, []);
 
   async function del(id: string) {
     if (!confirm('Delete this post?')) return;
