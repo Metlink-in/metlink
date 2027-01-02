@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Star, CalendarDays, FileText, Rocket, Wrench, Target, Users, DollarSign, Repeat, Globe, Boxes, Receipt, MessageCircle, Megaphone } from 'lucide-react';
+import { ArrowRight, Star, CalendarDays, FileText, Rocket, Wrench, Users, ArrowUpRight, MapPin, Globe, Boxes, Receipt, MessageCircle, Megaphone } from 'lucide-react';
 import { HeroVideo } from '@/components/hero-video';
 import { CountUp } from '@/components/count-up';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/fade-in';
@@ -69,7 +69,6 @@ function Band({ alt, children, id }: { alt?: boolean; children: React.ReactNode;
 
 export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
   const stepIcons = [CalendarDays, FileText, Wrench, Rocket];
-  const statIcons = [Target, Users, DollarSign, Repeat];
   const stats = [
     [hero.stat1Value, hero.stat1Label], [hero.stat2Value, hero.stat2Label],
     [hero.stat3Value, hero.stat3Label], [hero.stat4Value, hero.stat4Label],
@@ -112,37 +111,45 @@ export function HomeView({ hero, clients, testimonials, whyUs, steps }: Props) {
           </div>
         </div>
 
-        {/* Service tiles */}
-        <ul className="relative z-10 grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {heroTiles.map((t) => (
-            <li key={t.href}>
-              <Link href={t.href} className="group flex flex-col items-center text-center h-full px-2 py-3 rounded-xl hover:-translate-y-0.5 hover:border-[#2B80F0]"
-                style={{ background: 'rgba(255,255,255,0.045)', border: '1px solid rgba(255,255,255,0.09)' }}>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5" style={{ background: 'rgba(43,128,240,0.12)', border: '1px solid rgba(43,128,240,0.35)' }}>
-                  <t.Icon className="w-4 h-4" style={{ color: '#5FA8FF' }} />
-                </span>
-                <span className="text-[13px] sm:text-sm font-semibold leading-tight" style={{ color: '#FFFFFF' }}>{t.title}</span>
-                <span className="hidden sm:block text-[11px] leading-snug mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>{t.sub}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Stat cards */}
-        {stats.length > 0 && (
-          <ul className="relative z-10 flex flex-wrap justify-center gap-2 sm:gap-3 pt-3 pb-6 px-4">
-            {stats.map(([value, label], i) => {
-              const Icon = statIcons[i % statIcons.length];
-              return (
-                <li key={label} className="flex items-center justify-center gap-2.5 min-w-[150px] sm:min-w-[210px] px-4 py-2.5 rounded-xl" style={card}>
-                  <Icon className="w-4 h-4 shrink-0" style={{ color: '#5FA8FF' }} />
-                  <span style={{ color: 'rgba(255,255,255,0.95)', fontSize: '1.15rem', fontWeight: 700, lineHeight: 1 }}><CountUp value={value as string} /></span>
-                  <span className="text-[10px] uppercase tracking-[0.15em]" style={soft}>{label}</span>
+        {/* Services and figures, as one panel */}
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+          <div className="rounded-2xl p-px" style={{ background: 'linear-gradient(180deg, rgba(95,168,255,0.45) 0%, rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.06) 100%)', boxShadow: '0 24px 60px rgba(0,0,0,0.45), 0 0 50px rgba(43,128,240,0.14)' }}>
+            <div className="rounded-[15px] overflow-hidden" style={{ background: '#0A1626' }}>
+              {/* The 1px gap over a light background draws the dividers */}
+              <ul className="grid grid-cols-2 md:grid-cols-3 gap-px" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                {heroTiles.map((t) => (
+                  <li key={t.href} style={{ background: '#0A1626' }}>
+                    <Link href={t.href} className="group flex items-center gap-3 h-full px-3 sm:px-5 py-3 sm:py-4 text-left transition-colors hover:bg-[#2B80F0]/10 focus-visible:bg-[#2B80F0]/10">
+                      <span className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl flex items-center justify-center text-[#7DB9FF] bg-[#2B80F0]/15 ring-1 ring-inset ring-[#2B80F0]/30 transition-colors group-hover:bg-[#2B80F0] group-hover:text-white">
+                        <t.Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm sm:text-base font-semibold leading-tight" style={{ color: '#FFFFFF' }}>{t.title}</span>
+                        <span className="hidden sm:block text-[13px] leading-snug mt-1" style={soft}>{t.sub}</span>
+                      </span>
+                      {/* Wrapper, because a global rule sets display on every svg */}
+                      <span className="hidden sm:block ml-auto shrink-0">
+                        <ArrowUpRight className="w-4 h-4 text-white/30 transition-all group-hover:text-[#7DB9FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-12 gap-y-2 px-4 py-3" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', background: 'rgba(43,128,240,0.07)' }}>
+                {stats.map(([value, label]) => (
+                  <li key={label} className="flex items-baseline gap-2">
+                    <span style={{ color: '#FFFFFF', fontSize: '1.35rem', fontWeight: 700, lineHeight: 1 }}><CountUp value={value as string} /></span>
+                    <span className="text-[11px] uppercase tracking-[0.14em]" style={soft}>{label}</span>
+                  </li>
+                ))}
+                <li className="hidden sm:flex items-center gap-2 text-[13px]" style={soft}>
+                  <MapPin className="w-4 h-4" style={{ color: '#5FA8FF' }} />
+                  Based in Indore, working across India
                 </li>
-              );
-            })}
-          </ul>
-        )}
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <ToolsStrip />
