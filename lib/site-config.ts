@@ -4,9 +4,13 @@
 // variable, not two, controlling "what host is this site on".
 export const SITE_URL = (process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.metlinkai.com').replace(/\/+$/, '');
 
-export const SITE_NAME = 'MetLink';
-/** The second name people search for. Told to search engines and shown in the footer. */
-export const SITE_ALT_NAME = 'MetlinkAI';
+/**
+ * The name told to search engines and used in page titles. It matches the domain and
+ * keeps the site apart from Metlink, the public transport service in New Zealand.
+ */
+export const SITE_NAME = 'MetlinkAI';
+/** The short name, as written in the logo. */
+export const SITE_ALT_NAME = 'MetLink';
 
 // Contact details. Page text, legal pages, forms, emails and structured data
 // all read from here so they stay identical everywhere.

@@ -17,8 +17,8 @@ export const revalidate = 86400;
 export function generateMetadata(): Metadata {
   return buildMetadata({
     path: '/',
-    title: 'AI Automation, CRM, ERP & Web Development',
-    description: 'MetLink builds websites, custom CRM and ERP software, and WhatsApp and AI automation for growing businesses. Based in Indore, working across India.',
+    title: 'MetlinkAI: AI Automation, CRM, ERP & Web Development',
+    description: 'MetlinkAI (MetLink) builds websites, custom CRM and ERP software, and WhatsApp and AI automation for growing businesses. Based in Indore.',
   });
 }
 
