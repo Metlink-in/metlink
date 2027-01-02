@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { PublicShell } from '@/components/public-shell';
-import { SITE_URL, SITE_EMAIL, SITE_PHONE } from '@/lib/site-config';
+import { SITE_URL, SITE_NAME, SITE_EMAIL, SITE_PHONE } from '@/lib/site-config';
 import { getSection } from '@/lib/get-section';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
@@ -20,8 +20,8 @@ const dm = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'AI Automation, CRM, ERP & Web Development | MetLink',
-    template: '%s | MetLink',
+    default: 'MetlinkAI: AI Automation, CRM, ERP & Web Development',
+    template: `%s | ${SITE_NAME}`,
   },
   // Favicon/apple-touch/manifest icons are handled by the file-convention
   // app/favicon.ico, app/icon.png, app/apple-icon.png and app/manifest.ts —
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   // <link> tags (that mismatch was why the favicon wasn't rendering correctly).
   description:
     'MetLink builds websites, custom CRM and ERP software, and WhatsApp and AI automation for growing businesses.',
-  authors: [{ name: 'MetLink' }],
-  creator: 'MetLink',
-  openGraph: { type: 'website', locale: 'en_IN', siteName: 'MetLink', images: [OG_IMAGE] },
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  openGraph: { type: 'website', locale: 'en_IN', siteName: SITE_NAME, images: [OG_IMAGE] },
   twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
   robots: { index: true, follow: true },
 };

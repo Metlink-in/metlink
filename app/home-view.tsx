@@ -50,7 +50,7 @@ const heroTiles = [
 ];
 
 const faqs = [
-  { q: 'What does MetLink do?', a: 'We are a software and marketing company in Indore. We build websites, custom CRM and ERP software, WhatsApp, Tally and AI automation, and run digital marketing.' },
+  { q: 'What does MetlinkAI do?', a: 'MetlinkAI, also written MetLink, is a software and marketing company in Indore. We build websites, custom CRM and ERP software, WhatsApp, Tally and AI automation, and run digital marketing.' },
   { q: 'How much will my project cost?', a: 'It depends on what you need, how many people will use it and which tools it must connect to. We send a written quote with the scope before any work starts.' },
   { q: 'Do you work with businesses outside Indore?', a: 'Yes. We are based in Indore and work with businesses across India online.' },
   { q: 'Can you work with the software we already use?', a: 'Usually, yes. We check how your current tools can exchange data, such as Tally, Zoho, Shopify or WhatsApp, and tell you what is possible before you commit.' },

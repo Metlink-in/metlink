@@ -111,7 +111,7 @@ export function articleSchema(opts: {
     url: abs(path),
     mainEntityOfPage: abs(path),
     ...(datePublished ? { datePublished } : {}),
-    ...(authorName ? { author: { '@type': authorName.includes(SITE_NAME) ? 'Organization' : 'Person', name: authorName } } : {}),
+    ...(authorName ? { author: { '@type': /metlink/i.test(authorName) ? 'Organization' : 'Person', name: authorName } } : {}),
     ...(image ? { image: abs(image) } : {}),
     publisher: {
       '@type': 'Organization',

@@ -36,6 +36,14 @@ export async function generateStaticParams() {
   return getAllServiceSlugs();
 }
 
+// Titles worded the way people already search for these pages (from Search Console).
+const searchMeta: Record<string, { title: string; description: string }> = {
+  '/services/generative-ai/generative-ai-integration': {
+    title: 'Generative AI Integration Company and Services',
+    description: 'GenAI integration services from MetlinkAI. We add generative AI to the tools you already use and set it up for your work. Based in Indore.',
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ category: string; service: string }> }): Promise<Metadata> {
   const { category, service } = await params;
   const svcData = getServiceBySlug(category, service);
@@ -45,6 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const path = `/services/${category}/${service}`;
   const landing = landingPages[path];
   if (landing) return buildMetadata({ path, title: landing.metaTitle, description: landing.metaDescription });
+  if (searchMeta[path]) return buildMetadata({ path, ...searchMeta[path] });
 
   return buildMetadata({
     path: `/services/${category}/${service}`,
